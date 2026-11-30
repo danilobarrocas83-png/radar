@@ -110,7 +110,9 @@ function main() {
     const idadeH = (Date.now() - Date.parse(t.geradoUtc)) / 3600000;
     if (!t.geradoUtc || isNaN(idadeH)) motivoSeguro = a.atividade + " sem a data de geracao";
     else if (idadeH > parseFloat(a["max-idade-h"])) motivoSeguro = "o estado do banco e de " + t.geradoUtc + " (" + idadeH.toFixed(1) + " h atras; o limite e " + a["max-idade-h"] + " h)";
-    else if (!t.linhas.length) motivoSeguro = a.atividade + " veio sem nenhuma marcacao";
+    /* 30/11/2026: equipe nova do zero. O banco respondeu (linhas_banco > 0) mas nenhum lead do
+       radar foi trabalhado ainda: isso e estado valido (todo mundo livre), nao falta de leitura. */
+    else if (!t.linhas.length && !(t.linhasBanco > 0)) motivoSeguro = a.atividade + " veio sem nenhuma marcacao";
     else { atividade = R.mapaAtividade(t.linhas); resumo.push("estado do banco: " + t.linhas.length + " marcacoes, gerado em " + t.geradoUtc + " (" + idadeH.toFixed(1) + " h atras)"); }
   }
 

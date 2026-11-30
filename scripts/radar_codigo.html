@@ -408,6 +408,49 @@ details.msg>.scriptbox{margin:4px 0 9px}
 .resgate-txt{width:100%;min-height:96px;margin-top:10px;padding:9px 11px;border-radius:6px;
   border:1px solid var(--line);background:var(--surface-2);color:var(--text);
   font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.45;resize:vertical}
+/* ---------- ranking da semana (30/11/2026) ---------- */
+.rk-sec{margin-top:34px}
+.rk-sec h2{font-size:17px;font-weight:700}
+.rk-como{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;
+  margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px 20px}
+.rk-como .it{display:flex;gap:10px;align-items:flex-start}
+.rk-como .ic{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;
+  background:var(--accent-soft);font-size:16px}
+.rk-como b{display:block;font-family:Archivo;font-size:13px;margin-bottom:1px}
+.rk-como span{font-size:12.5px;color:var(--text-2);line-height:1.45}
+.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;align-items:start}
+@media(max-width:980px){.rk-grid{grid-template-columns:1fr}}
+.rk-board{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.rk-head{padding:14px 16px 11px;border-bottom:1px solid var(--line-soft)}
+.rk-head h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.rk-head p{margin:2px 0 0;font-size:12px;color:var(--text-3)}
+.rk-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:7px;
+  padding:11px 16px 12px;border-bottom:1px solid var(--line-soft)}
+.rk-row:last-of-type{border-bottom:none}
+.rk-row.top{background:var(--morno-soft)}
+.rk-row.eu{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.rk-pos{font-family:Archivo;font-weight:700;font-size:14px;text-align:center;color:var(--text-3)}
+.rk-pos.med{font-size:22px;line-height:1}
+.rk-nome{display:flex;align-items:center;gap:8px;min-width:0}
+.rk-nome .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-nome .tag{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);
+  border:1px solid var(--accent);border-radius:20px;padding:0 7px;background:var(--surface)}
+.rk-val{font-family:Archivo;font-weight:700;font-size:21px;line-height:1;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rk-val small{font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:11px;color:var(--text-3);margin-left:4px}
+.rk-barra{grid-column:2/4;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+.rk-barra i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.rk-board.reun .rk-barra i{background:var(--ok)}
+.rk-meu{padding:11px 16px;font-size:12.5px;color:var(--text-2);background:var(--surface-2);border-top:1px solid var(--line)}
+.rk-meu b{color:var(--text);font-weight:600}
+.rk-pe{font-size:11.5px;color:var(--text-3);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.rk-camp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rk-camp .c{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:var(--surface-2)}
+.rk-camp .c .eyebrow{margin-bottom:3px}
+.rk-camp .c b{font-family:Archivo;font-size:15px}
+.rk-camp .c span{font-size:12px;color:var(--text-3);margin-left:4px}
+.rk-faixa{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:var(--accent-soft);
+  border:1px solid var(--accent);border-radius:var(--r);padding:10px 14px;margin-bottom:16px;font-size:13px}
+.rk-faixa b{font-family:Archivo;font-weight:700}
 </style>
 
 <div id="root"><div class="empty">Carregando o Radar…</div></div>
@@ -447,7 +490,7 @@ var STATUS={
   ret2:{r:"Retomada 2",k:"andamento"},
   conversa:{r:"Em conversa",k:"andamento"},
   reuniao:{r:"REUNIÃO MARCADA",k:"ganho"},
-  proposta:{r:"Com o Danilo",k:"andamento"},
+  proposta:{r:"Com o especialista",k:"andamento"},
   fechado:{r:"FECHADO",k:"ganho"},
   perdido:{r:"Sem interesse",k:"perdido"},
   bloqueado:{r:"Não contatar",k:"perdido"}
@@ -612,7 +655,7 @@ function anuncioDe(nicho){
    sabe se anunciam. Nada de "vi o anuncio de voces" — a abertura pergunta. */
 function semAnuncio(l){ return !!(l&&(l.fonte==="cnpj"||!l.pageId)); }
 /* "Sou a Viviane" / "Sou o Herculano": as vendedoras da equipe. Se entrar outra, acrescente aqui. */
-function souNome(eu){ return (/^(viviane|isabel|malu)$/i.test(String(eu||""))?"Sou a ":"Sou o ")+eu; }
+function souNome(eu){ return (/^(viviane|isabel|malu|ivyna)$/i.test(String(eu||""))?"Sou a ":"Sou o ")+eu; }
 
 /* 07/10: aberturaCnpj saiu do cartao — msgWhats (mais abaixo) usa a abertura
    nova do Danilo pra todo lead. aquiE/cidadeDe/deCidade seguem em uso. */
@@ -624,7 +667,7 @@ function souNome(eu){ return (/^(viviane|isabel|malu)$/i.test(String(eu||""))?"S
    Sem o nome da empresa (pedido do Danilo): nome so entra se for o nome de
    uma pessoa que aparece no perfil do WhatsApp do contato, e quem poe e o
    vendedor, na hora de enviar ("Oi, Marcelo, tudo bem?"). */
-function aquiE(eu){ return (/^(viviane|isabel|malu)$/i.test(String(eu||""))?"Aqui é a ":"Aqui é o ")+eu; }
+function aquiE(eu){ return (/^(viviane|isabel|malu|ivyna)$/i.test(String(eu||""))?"Aqui é a ":"Aqui é o ")+eu; }
 function cidadeDe(l){ return String((l&&l.cidade)||"").split(",")[0].replace(/^\s+|\s+$/g,""); }
 function deCidade(c){ return (/^rio de janeiro$/i.test(c)?"do ":"de ")+c; }
 function aberturaCnpj(l,eu){
@@ -638,8 +681,8 @@ var DICA_NOME_BIO="Antes de enviar, olhe o perfil do contato no WhatsApp. Se apa
    apresentacao fica no fim - mais humano, menos vendedor. */
 var PERGUNTA_ANUNCIA="Oi, tudo bem?\nHoje você ainda depende de indicação, ou já investe em anúncio mas chega só lead desqualificado?";
 var PERGUNTA_ANUNCIA_CURTA=PERGUNTA_ANUNCIA;
-var QUEM_E_DANILO="ele é especialista em tráfego pago e estrategista digital, "+
-  "ajuda empresas a venderem mais usando anúncio online";
+/* 30/11/2026 (pedido do Danilo): a frase da Novant, sempre igual. */
+var QUEM_E_NOVANT="uma agência de tráfego pago que potencializa o faturamento de empresas como a sua";
 function primeiroNome(n){ return String(n||"").trim().split(/\s+/)[0]||""; }
 /* "Vendedor 03" e nome de fabrica, nao pode ir numa mensagem real. */
 function nomeReal(n){
@@ -676,7 +719,7 @@ function perguntaChave(nicho){
   for(i=0;i<PERGUNTAS.length;i++) if(PERGUNTAS[i][0].test(n)) return PERGUNTAS[i][1];
   return "Uma curiosidade: chega bastante gente pelo anúncio, mas na hora de fechar a pessoa some?";
 }
-var FECHAMENTO="Se quiser, o Danilo te mostra o que dá pra ajustar aí. São uns 20 minutinhos, sem compromisso nenhum — é mais pra você entender o projeto e ver se faz sentido pra vocês. Fica melhor pra você amanhã de manhã ou de tarde?";
+var FECHAMENTO="Se quiser, um especialista da Novant te mostra o que dá pra ajustar aí. São uns 20 minutinhos, sem compromisso nenhum — é mais pra você entender o projeto e ver se faz sentido pra vocês. Fica melhor pra você amanhã de manhã ou de tarde?";
 
 /* ---------- a OBSERVACAO: o gancho traduzido pra lingua do dono ----------
    Na v3 ela NAO vai na abertura (a abertura dos prints funciona sem ela).
@@ -751,7 +794,8 @@ function obsOu(l){ return observacaoDe(l)||PLACEHOLDER_OBS; }
      sentido investir e contratar um gestor de trafego. Site so quando a pessoa pede, ou no fechamento da reuniao (25/09).
    - Nao insistir com "a gente faz por dentro", "nao e prioridade" e
      "ta vindo bem". */
-var SITE_DANILO="https://danilobarrocass.netlify.app/";
+/* 30/11/2026: os scripts falam em nome da Novant (pedido do Danilo). */
+var SITE_NOVANT="https://trafegonovant.com.br/";
 
 /* ---------- 07/10: abertura nova, no texto exato do Danilo ----------
    Uma mensagem so, pra todo lead (com anuncio ou do cadastro CNPJ). Quem
@@ -760,7 +804,7 @@ var SITE_DANILO="https://danilobarrocass.netlify.app/";
    segunda mensagem, como desde 25/09). aberturaCnpj e anuncioDe ficaram
    sem uso na abertura. Os passos seguintes (respostas e follow-ups) o
    Danilo manda um a um; ate la seguem os textos de 25/09. */
-var ABERTURA_MEIO=". Estava analisando algumas empresas da região e encontrei a de vocês. Hoje ";
+var ABERTURA_MEIO=", da Novant. Estava analisando algumas empresas da região e encontrei a de vocês. Hoje ";
 var ABERTURA_FIM=" empresas de todo o Brasil a atraírem mais clientes e faturarem mais através de tráfego pago. Vocês já investem em anúncios no Instagram?";
 /* 27/10: tres aberturas em rodizio (pedido do Danilo, a partir de duas que
    trouxeram resposta). Texto identico em massa chama a atencao do WhatsApp, e
@@ -778,7 +822,7 @@ function versaoAbertura(id){
 /* a versao do lead; {versao:n} forca uma (aba Scripts e Gerencial) */
 function versaoDe(l){ return (l&&l.versao!==undefined)?l.versao:versaoAbertura(l&&l.id); }
 function msgWhats(l,vendNome,souDanilo){
-  var eu=souDanilo?"Danilo":nomeReal(vendNome), v=versaoDe(l), oi="Olá, tudo bem? Me chamo "+eu+". ";
+  var eu=souDanilo?"Danilo":nomeReal(vendNome), v=versaoDe(l), oi="Olá, tudo bem? Me chamo "+eu+", da Novant. ";
   if(v===1) return oi+"Só uma coisa: *acredito que vocês podem estar deixando clientes na mesa sem perceber*.\n\n"+
     "Em menos de 20 minutos "+(souDanilo?"mostro":"mostramos")+" para você onde pode faturar mais, e o custo, caso contrate "+(souDanilo?"meu":"nosso")+" serviço, é menos que um CLT.";
   if(v===2) return oi+"Estava analisando algumas empresas da região e acredito que vocês podem estar deixando clientes na mesa sem perceber. "+
@@ -792,22 +836,22 @@ function msgDirect(l,vendNome,souDanilo){ return msgWhats(l,vendNome,souDanilo);
 /* ---------- depois da resposta dele: validar e convidar na mesma mensagem ----------
    O bloco do convite e identico nas duas saidas: e o que o vendedor decora. */
 /* 07/10 (3a aprovado pelo Danilo): saiu "A agenda dele é apertada, por isso eu já deixo reservado". */
-var CONVITE="O Danilo te mostra isso na prática: abre a campanha de vocês na tela, te fala o que faria diferente e mostra exemplos de clientes que ele atende e que aumentaram o faturamento. São 20 minutos, direto ao ponto. Fica melhor pra você amanhã de manhã ou de tarde?";
+var CONVITE="Um especialista da Novant te mostra isso na prática: abre a campanha de vocês na tela, te fala o que faria diferente e mostra exemplos de clientes que a Novant atende e que aumentaram o faturamento. São 20 minutos, direto ao ponto. Fica melhor pra você amanhã de manhã ou de tarde?";
 var TXT_PRECO_SOME="Pois é, é o mais comum nesse ramo — e quase sempre não é o Instagram, é como a campanha tá montada: do jeito que tá, ela chama quem só quer saber preço.\n\n"+
   "Tráfego não é turbinar post. É funil, é remarketing, é saber que conversa barata nem sempre é cliente bom — às vezes o anúncio que mais gera contato é justamente o que mais enche o WhatsApp de curioso.\n\n"+CONVITE;
 var TXT_CLIENTE_ERRADO="Entendi — então o anúncio tá chegando na pessoa errada. Isso quase sempre é público e funil, não é o anúncio em si.\n\n"+
   "Tráfego não é turbinar post. É funil, é remarketing, é saber que contato barato nem sempre é cliente bom — cliente errado sai caro mesmo quando a conversa custa pouco.\n\n"+CONVITE;
 /* ---------- leads do cadastro CNPJ: ele respondeu "e indicacao" ou "ja anuncio um pouco" ----------
    Sem campanha pra abrir na tela, o convite muda: "por onde ele comecaria". */
-var CONVITE_COMECAR="O Danilo te mostra isso na prática: te fala por onde ele começaria pra vocês e mostra exemplos de clientes que ele atende e que aumentaram o faturamento. São 20 minutos, direto ao ponto. A agenda dele é apertada, por isso eu já deixo reservado — fica melhor pra você amanhã de manhã ou de tarde?";
+var CONVITE_COMECAR="Um especialista da Novant te mostra isso na prática: te fala por onde começaria pra vocês e mostra exemplos de clientes que a Novant atende e que aumentaram o faturamento. São 20 minutos, direto ao ponto. A agenda dele é apertada, por isso eu já deixo reservado — fica melhor pra você amanhã de manhã ou de tarde?";
 /* 25/09 (Passo 2 aprovado pelo Danilo): a abertura nao apresenta ninguem,
    entao a segunda mensagem e onde o Danilo aparece pela primeira vez. */
-var APRESENTA_TIME="sou do time do Danilo, ele é especialista em tráfego pago e ajuda empresas a venderem mais com anúncio online";
+var APRESENTA_TIME="sou da Novant, "+QUEM_E_NOVANT;
 /* 07/10 (2a aprovado pelo Danilo): mais curto, sem a apresentacao longa. A
    reuniao e descrita do jeito dele: tela compartilhada, cases de sucesso e
    como vender mais. A meia frase "que e quem cuida do trafego aqui" fica
    porque a abertura nova nao cita o Danilo. Par em VOZ_DANILO. */
-var CONVITE_2A="Te proponho o seguinte: 20 minutos por vídeo com o Danilo, que é quem cuida do tráfego aqui. Ele compartilha a tela do computador dele, te mostra cases de sucesso de clientes que atende e como vocês podem vender mais com anúncio, sem depender só de indicação.";
+var CONVITE_2A="Te proponho o seguinte: 20 minutos por vídeo com um especialista em tráfego da Novant. Ele compartilha a tela do computador, te mostra cases de sucesso de clientes que a Novant atende e como vocês podem vender mais com anúncio, sem depender só de indicação.";
 var TXT_SO_INDICACAO="Entendi, então hoje é tudo no boca a boca. Isso é bom sinal: quem cresce por indicação tem produto que as pessoas recomendam.\n\n"+
   CONVITE_2A+"\n\n"+
   "Fica melhor pra você amanhã de manhã ou de tarde?";
@@ -824,27 +868,27 @@ function txtQuemE(l){
 /* "Ta vindo bem": termina na primeira frase, sem convite. Se ele engatar, o vendedor convida. */
 /* 07/10 (3c aprovado pelo Danilo): so agradece e deixa o site. Par em VOZ_DANILO. */
 var TXT_VINDO_BEM="Que bom, então vocês estão no caminho certo! Obrigado pela resposta. 🙂\n\n"+
-  "Se um dia quiser dar uma olhada no trabalho do Danilo, o site dele é esse: "+SITE_DANILO;
+  "Se um dia quiser dar uma olhada no trabalho da Novant, o site é esse: "+SITE_NOVANT;
 
 /* ---------- marcando a reuniao: duas opcoes, nunca pergunta aberta ---------- */
-var TXT_PROPOS_DIA="Fechado, [segunda] então. De manhã ou de tarde? Me fala um horário que eu já reservo com o Danilo.";
+var TXT_PROPOS_DIA="Fechado, [segunda] então. De manhã ou de tarde? Me fala um horário que eu já reservo com o nosso especialista.";
 /* 25/09 (Passo 4 aprovado): o site so vai quando a pessoa pede, ou aqui,
    na mensagem que fecha a reuniao. */
 /* 07/10 (5b aprovado pelo Danilo): reuniao descrita no estilo dele e sem a
    frase da agenda apertada. Par em VOZ_DANILO. */
-var TXT_FECHAR_AGENDA="Reservado: [segunda], [21/09], às [14h]. O Danilo te chama nesse número, por chamada de vídeo. Em 20 minutos ele compartilha a tela do computador dele, te mostra cases de sucesso de clientes que atende e onde vocês podem vender mais com anúncio.\n\n"+
-  "Se quiser conhecer o trabalho dele antes: "+SITE_DANILO+"\n\n"+
+var TXT_FECHAR_AGENDA="Reservado: [segunda], [21/09], às [14h]. Um especialista da Novant te chama nesse número, por chamada de vídeo. Em 20 minutos ele compartilha a tela do computador, te mostra cases de sucesso de clientes que a Novant atende e onde vocês podem vender mais com anúncio.\n\n"+
+  "Se quiser conhecer o trabalho da Novant antes: "+SITE_NOVANT+"\n\n"+
   "Se precisar mudar, me avisa por aqui antes que eu remanejo. Combinado?";
-var TXT_VAGO="Fechado! Pra eu já garantir o espaço com o Danilo: [segunda] ou [terça]? De manhã ou de tarde?";
-var TXT_VAGO_FUP="Oi, [Nome]! Só pra deixar reservado com o Danilo — o horário de [terça] ainda tá em aberto, mas não por muito tempo. De manhã ou de tarde?";
-var TXT_VESPERA="Oi, [Nome], tudo bem? Passando pra confirmar a conversa com o Danilo amanhã, às [hora], por chamada de vídeo nesse número.\n\n"+
+var TXT_VAGO="Fechado! Pra eu já garantir o espaço com o nosso especialista: [segunda] ou [terça]? De manhã ou de tarde?";
+var TXT_VAGO_FUP="Oi, [Nome]! Só pra deixar reservado com o nosso especialista — o horário de [terça] ainda tá em aberto, mas não por muito tempo. De manhã ou de tarde?";
+var TXT_VESPERA="Oi, [Nome], tudo bem? Passando pra confirmar a conversa com o especialista da Novant amanhã, às [hora], por chamada de vídeo nesse número.\n\n"+
   "Me confirma com um “ok”? Se não for dar, me fala hoje que eu remarco.";
-var TXT_1H="Oi, [Nome]! Daqui a pouco, às [hora], o Danilo te chama nesse número por vídeo. Se puder, fica na frente do computador: ele vai abrir a campanha de vocês na tela. 👍";
-var TXT_DIA_SEM_RESPOSTA="Oi, [Nome]! Nossa conversa com o Danilo é hoje às [hora]. Tá de pé? Se precisar mudar, me fala agora que eu ajusto.";
-var TXT_REMARCAR="Sem problema. [Quarta] ou [quinta]? De manhã ou de tarde? Já reservo com o Danilo de novo.";
-var TXT_NAO_APARECEU="Oi, [Nome]. O Danilo te chamou às [hora] e não conseguiu falar com você — acontece. Quer que eu remarque? [Quinta] ou [sexta], de manhã ou de tarde?";
+var TXT_1H="Oi, [Nome]! Daqui a pouco, às [hora], o especialista da Novant te chama nesse número por vídeo. Se puder, fica na frente do computador: ele vai abrir a campanha de vocês na tela. 👍";
+var TXT_DIA_SEM_RESPOSTA="Oi, [Nome]! Nossa conversa com o especialista da Novant é hoje às [hora]. Tá de pé? Se precisar mudar, me fala agora que eu ajusto.";
+var TXT_REMARCAR="Sem problema. [Quarta] ou [quinta]? De manhã ou de tarde? Já reservo com o especialista de novo.";
+var TXT_NAO_APARECEU="Oi, [Nome]. O especialista da Novant te chamou às [hora] e não conseguiu falar com você — acontece. Quer que eu remarque? [Quinta] ou [sexta], de manhã ou de tarde?";
 /* 07/10 (5j aprovado pelo Danilo). Par em VOZ_DANILO. */
-var TXT_OQUE_E="É uma chamada de vídeo de 20 minutos. O Danilo compartilha a tela do computador dele, te mostra cases de sucesso de clientes que atende e onde vocês podem vender mais com anúncio.";
+var TXT_OQUE_E="É uma chamada de vídeo de 20 minutos com um especialista da Novant. Ele compartilha a tela do computador, te mostra cases de sucesso de clientes que a Novant atende e onde vocês podem vender mais com anúncio.";
 var TXT_DEPOIS_MARCOU="1. Clique em REUNIÃO MARCADA.\n2. Escreva na anotação: dia, hora, com quem, e o que ele respondeu (ex.: “21/09 14h · dono: Marcelo · chega gente que pergunta preço e some”). É daí que o Radar te lembra na véspera e no dia.\n3. Mande o resumo pro Danilo hoje: Resumo do dia → Mandar direto pro Danilo.\n4. Véspera e uma hora antes: os dois toques de confirmação.";
 
 /* ---------- caiu na recepcao: apresenta tudo, e o contato so no fim ---------- */
@@ -852,47 +896,47 @@ function txtRecepcaoQuem(l,vendNome){
   var eu=nomeReal(vendNome);
   /* 07/10 (6a aprovado pelo Danilo): uma versao so, com a pergunta nova e a
      reuniao no estilo dele. Pares em VOZ_DANILO. */
-  return souNome(eu)+", trabalho junto com o Danilo — "+QUEM_E_DANILO+".\n\n"+
-         "Tô entrando em contato porque o Danilo trabalha com empresas como a de vocês. Vocês já investem em anúncios no Instagram?\n\n"+
-         "Em 20 minutos por vídeo o Danilo compartilha a tela, mostra cases de sucesso e onde vocês podem vender mais — mas precisa ser com quem investe no tráfego, quem paga a campanha, porque é essa pessoa que vai decidir. Consegue me passar o contato dela, ou encaminhar pra ela?";
+  return souNome(eu)+", da Novant — "+QUEM_E_NOVANT+".\n\n"+
+         "Tô entrando em contato porque a Novant trabalha com empresas como a de vocês. Vocês já investem em anúncios no Instagram?\n\n"+
+         "Em 20 minutos por vídeo um especialista da Novant compartilha a tela, mostra cases de sucesso e onde vocês podem vender mais — mas precisa ser com quem investe no tráfego, quem paga a campanha, porque é essa pessoa que vai decidir. Consegue me passar o contato dela, ou encaminhar pra ela?";
 }
 function txtRecepcaoEncaminha(vendNome){
-  return "Perfeito, obrigado! Se a pessoa preferir, pode me chamar direto aqui — meu nome é "+nomeReal(vendNome)+". É pra marcar os 20 minutos com o Danilo e ver se faz sentido investir e trazer um gestor de tráfego novo.";
+  return "Perfeito, obrigado! Se a pessoa preferir, pode me chamar direto aqui — meu nome é "+nomeReal(vendNome)+". É pra marcar os 20 minutos com um especialista da Novant e ver se faz sentido investir e trazer um gestor de tráfego novo.";
 }
-var TXT_RECEPCAO_EMAIL="Mando sim, agora. Esse e-mail vai direto pra quem investe no tráfego ou é o geral da empresa? Pergunto pra não se perder no meio — são três linhas e o site do Danilo.";
+var TXT_RECEPCAO_EMAIL="Mando sim, agora. Esse e-mail vai direto pra quem investe no tráfego ou é o geral da empresa? Pergunto pra não se perder no meio — são três linhas e o site da Novant.";
 function txtEmail(l,vendNome){
   var qc=quemCuida(l), eu=nomeReal(vendNome);
   var trat=qc?qc.replace(/^(a|o) /,""):"Olá";
   /* 07/10 (6d aprovado pelo Danilo): uma versao so. Pares em VOZ_DANILO. */
-  return "Assunto: Anúncios para "+l.empresa+" — 20 minutos com o Danilo\n\n"+
-         trat+", boa tarde. Meu nome é "+eu+", falei com a recepção hoje.\n\n"+
-         "Trabalho junto com o Danilo, especialista em tráfego pago e estrategista digital — ele ajuda empresas a venderem mais com anúncio online. O site dele, pra conhecer o trabalho: "+SITE_DANILO+"\n\n"+
-         "Estou entrando em contato porque o Danilo trabalha com empresas como a "+l.empresa+". A ideia é entender se vocês já investem em anúncios no Instagram e, nos dois casos, mostrar onde dá pra vender mais.\n\n"+
-         "São 20 minutos por vídeo com quem investe no tráfego: ele compartilha a tela, mostra cases de sucesso de clientes que atende e onde vocês podem vender mais com anúncio.\n\n"+
-         "Me responde aqui ou no WhatsApp [seu número] com um dia e período (manhã ou tarde) que eu reservo com ele.\n\n"+eu;
+  return "Assunto: Anúncios para "+l.empresa+" — 20 minutos com a Novant\n\n"+
+         trat+", boa tarde. Meu nome é "+eu+", sou da Novant e falei com a recepção hoje.\n\n"+
+         "A Novant é "+QUEM_E_NOVANT+". O site, pra conhecer o trabalho: "+SITE_NOVANT+"\n\n"+
+         "Estou entrando em contato porque a Novant trabalha com empresas como a "+l.empresa+". A ideia é entender se vocês já investem em anúncios no Instagram e, nos dois casos, mostrar onde dá pra vender mais.\n\n"+
+         "São 20 minutos por vídeo com quem investe no tráfego: um especialista da Novant compartilha a tela, mostra cases de sucesso de clientes que a Novant atende e onde vocês podem vender mais com anúncio.\n\n"+
+         "Me responde aqui ou no WhatsApp [seu número] com um dia e período (manhã ou tarde) que eu reservo o horário.\n\n"+eu;
 }
 var TXT_RECEPCAO_SEM_INTERESSE="Entendo! Obrigado pela resposta. 🙂";
 var TXT_RECEPCAO_FUP="Oi! A pessoa chegou a ver o recado? Se for mais fácil, me passa o e-mail ou o WhatsApp dela direto que eu falo por lá.";
 
 /* ---------- objecoes ---------- */
 var TXT_JA_TEM="Que bom, então tem quem cuide. Não vim tomar o lugar de ninguém.\n\n"+
-  "Só uma pergunta, pra eu não te incomodar à toa: o retorno tá no nível que vocês esperam? Se tá, ótimo. Se não tá, uma segunda opinião de fora costuma enxergar o que quem tá dentro não vê — o Danilo faz isso em 20 minutos, apresenta estratégias novas e você compara. Amanhã de manhã ou de tarde?\n\n"+
-  "O site dele, pra conhecer o trabalho: "+SITE_DANILO;
+  "Só uma pergunta, pra eu não te incomodar à toa: o retorno tá no nível que vocês esperam? Se tá, ótimo. Se não tá, uma segunda opinião de fora costuma enxergar o que quem tá dentro não vê — um especialista da Novant faz isso em 20 minutos, apresenta estratégias novas e você compara. Amanhã de manhã ou de tarde?\n\n"+
+  "O site da Novant, pra conhecer o trabalho: "+SITE_NOVANT;
 /* Quem fala "a gente faz por dentro" e alguem da equipe: insistir soa como tirar o lugar dele. */
 var TXT_FAZ_INTERNO="Entendi, faz sentido. Obrigado pela resposta! 🙂";
-var TXT_SEM_INTERESSE="Tranquilo, não vou insistir. Obrigado pela resposta! 🙂 Se um dia quiser que o Danilo olhe a campanha de vocês, é só me chamar aqui.";
+var TXT_SEM_INTERESSE="Tranquilo, não vou insistir. Obrigado pela resposta! 🙂 Se um dia quiser que a Novant olhe a campanha de vocês, é só me chamar aqui.";
 var TXT_AGRADECEU="De nada! Posso te perguntar uma coisa só, pra eu não te incomodar à toa depois? O “não é o momento” é porque o anúncio tá dando retorno bom, ou porque não é prioridade agora?";
-var TXT_NAO_PRIORIDADE="Entendi, obrigado! Quando virar prioridade, me chama aqui que eu reservo com o Danilo. 🙂";
-var TXT_PROPOSTA="Mando sim — mas te falo na real: proposta com valor quem monta é o Danilo, depois de entender a campanha de vocês, senão vai número errado e vocês decidem em cima de chute.\n\n"+
-  "O que eu te mando agora é o site dele, pra você conhecer o trabalho: "+SITE_DANILO+"\n\n"+
+var TXT_NAO_PRIORIDADE="Entendi, obrigado! Quando virar prioridade, me chama aqui que eu reservo com o nosso especialista. 🙂";
+var TXT_PROPOSTA="Mando sim — mas te falo na real: proposta com valor quem monta é o especialista da Novant, depois de entender a campanha de vocês, senão vai número errado e vocês decidem em cima de chute.\n\n"+
+  "O que eu te mando agora é o site da Novant, pra você conhecer o trabalho: "+SITE_NOVANT+"\n\n"+
   "E os 20 minutos existem justamente pra isso: ele apresenta as estratégias, entende o que vocês precisam, e a proposta sai certa. Amanhã de manhã ou de tarde?";
 var TXT_PENSAR="Claro, sem pressa. Só pra eu te ajudar direito: o que te deixa em dúvida — é valor, é se dá resultado, ou é o momento mesmo?";
-var TXT_PENSAR_RESULTADO="Os 20 minutos são exatamente pra isso: ele te mostra as estratégias na prática e exemplos de clientes que ele atende, e aí você decide com base no que viu. Amanhã de manhã ou de tarde?";
-var TXT_PENSAR_MOMENTO="Entendi, obrigado! Quando for a hora, me chama aqui que eu reservo com o Danilo. 🙂";
+var TXT_PENSAR_RESULTADO="Os 20 minutos são exatamente pra isso: o especialista da Novant te mostra as estratégias na prática e exemplos de clientes que a Novant atende, e aí você decide com base no que viu. Amanhã de manhã ou de tarde?";
+var TXT_PENSAR_MOMENTO="Entendi, obrigado! Quando for a hora, me chama aqui que eu reservo com o nosso especialista. 🙂";
 var TXT_QUEIMOU="Entendi — e é chato mesmo. Posso te perguntar o que aconteceu? Investiu e não veio retorno, ou veio gente errada?\n\n"+
-  "Pergunto porque quase sempre o problema não é o Instagram, é como a campanha foi montada — funil, público, remarketing. O Danilo pega muito caso assim. Se quiser entender o que deu errado e ver estratégias novas, são 20 minutos. Amanhã de manhã ou de tarde?\n\n"+
-  "O trabalho dele, pra você conhecer: "+SITE_DANILO;
-var TXT_PRECO="Quem passa valor é o Danilo, porque muda conforme o que a empresa precisa e eu não quero te falar número errado.\n\n"+
+  "Pergunto porque quase sempre o problema não é o Instagram, é como a campanha foi montada — funil, público, remarketing. A Novant pega muito caso assim. Se quiser entender o que deu errado e ver estratégias novas, são 20 minutos. Amanhã de manhã ou de tarde?\n\n"+
+  "O trabalho da Novant, pra você conhecer: "+SITE_NOVANT;
+var TXT_PRECO="Quem passa valor é o especialista da Novant, porque muda conforme o que a empresa precisa e eu não quero te falar número errado.\n\n"+
   "Mas pra você ter uma ideia: fica abaixo do custo de um funcionário CLT. Só que esse não fica no balcão esperando cliente entrar — ele sai pra buscar. É mídia: o dinheiro vira gente vendo a sua empresa e chegando no seu WhatsApp, e de quebra a sua marca ganha autoridade. Investimento que volta, não custo.\n\n"+
   "Se isso couber pra vocês, marco os 20 minutos com ele: ele apresenta as estratégias e você vê o projeto por dentro. Amanhã de manhã ou de tarde?";
 var TXT_PARAR="Tranquilo, desculpa incomodar. Boa semana!";
@@ -920,12 +964,12 @@ function txtFupUnico(l){
    (TXT_SUMIU); a 2, a ultima, fecha com o horario, como a conversa da imagem
    que o Danilo mandou ("me fala um horario que eu ja reservo com o Danilo").
    Aprovadas pelo Danilo em 27/10. */
-var TXT_RET2="Oi, [Nome]! Passando pra nossa conversa não se perder. Consigo reservar 20 minutinhos com o Danilo pra você amanhã: fica melhor de manhã ou de tarde?\n\n"+
+var TXT_RET2="Oi, [Nome]! Passando pra nossa conversa não se perder. Consigo reservar 20 minutinhos com o especialista da Novant pra você amanhã: fica melhor de manhã ou de tarde?\n\n"+
   "Se agora não for o momento, me avisa que eu te procuro mais pra frente.";
 /* o texto do toque devido */
 function textoDoPasso(p,l){ return !p?"":!p.quente?txtFupUnico(l):p.n===2?TXT_RET2:TXT_RET1; }
 var TXT_SUMIU="Oi, [Nome]! Ficou alguma dúvida do que te falei?\n\n"+
-  "Se for questão de momento, me fala que eu te procuro mais pra frente. Se for dúvida do que o Danilo faz, os 20 minutos são exatamente pra ele te mostrar as estratégias na prática. Amanhã de manhã ou de tarde?";
+  "Se for questão de momento, me fala que eu te procuro mais pra frente. Se for dúvida do que a Novant faz, os 20 minutos são exatamente pra te mostrar as estratégias na prática. Amanhã de manhã ou de tarde?";
 var TXT_RET1=TXT_SUMIU;
 
 /* ---------- os mesmos textos na voz do Danilo ----------
@@ -933,76 +977,9 @@ var TXT_RET1=TXT_SUMIU;
    Quando e ele mesmo prospectando (fila propria do gestor, 17/09), cada
    texto do cartao passa por esta tabela antes de ir para a tela. Pares
    exatos: se uma frase mudar nos scripts, mude aqui tambem. */
+/* 30/11/2026: a tabela de primeira pessoa do Danilo saiu. Os scripts falam em
+   nome da Novant e o gestor nao prospecta; vozDoDanilo() devolve o texto igual. */
 var VOZ_DANILO=[
- ["O Danilo te mostra isso na prática: abre a campanha de vocês na tela, te fala o que faria diferente e mostra exemplos de clientes que ele atende e que aumentaram o faturamento. São 20 minutos, direto ao ponto. Fica melhor",
-  "Eu te mostro isso na prática: abro a campanha de vocês na tela, te falo o que faria diferente e mostro exemplos de clientes que eu atendo e que aumentaram o faturamento. São 20 minutos, direto ao ponto. Fica melhor"],
- ["Aí o que o Danilo faz é uma segunda leitura de fora","Aí o que eu faço é uma segunda leitura de fora"],
- ["Me fala um horário que eu já reservo com o Danilo.","Me fala um horário que eu já reservo na agenda."],
- ["O Danilo te chama nesse número, por chamada de vídeo. Em 20 minutos ele abre a campanha de vocês na tela e te mostra o que ajustaria.","Eu te chamo nesse número, por chamada de vídeo. Em 20 minutos abro a campanha de vocês na tela e te mostro o que ajustaria."],
- ["porque a agenda dele é apertada e eu já tirei esse espaço pra você","porque a minha agenda é apertada e eu já tirei esse espaço pra você"],
- ["Pra eu já garantir o espaço com o Danilo:","Pra eu já garantir o espaço na agenda:"],
- ["Só pra deixar reservado com o Danilo — o horário","Só pra deixar reservado — o horário"],
- ["Passando pra confirmar a conversa com o Danilo amanhã,","Passando pra confirmar a nossa conversa amanhã,"],
- ["o Danilo te chama nesse número por vídeo. Se puder, fica na frente do computador: ele vai abrir a campanha de vocês na tela.","eu te chamo nesse número por vídeo. Se puder, fica na frente do computador: vou abrir a campanha de vocês na tela."],
- ["Nossa conversa com o Danilo é hoje às [hora].","Nossa conversa é hoje às [hora]."],
- ["Já reservo com o Danilo de novo.","Já reservo de novo."],
- ["O Danilo te chamou às [hora] e não conseguiu falar com você","Te chamei às [hora] e não consegui falar com você"],
- ["o Danilo abre a campanha de vocês na tela e apresenta estratégias novas, com exemplos de clientes que ele atende. Você sai sabendo o que ele faria diferente","eu abro a campanha de vocês na tela e apresento estratégias novas, com exemplos de clientes que eu atendo. Você sai sabendo o que eu faria diferente"],
- ["3. Mande o resumo pro Danilo hoje: Resumo do dia → Mandar direto pro Danilo.","3. Reunião sua: não precisa mandar resumo pra ninguém."],
- ["Sou o Danilo, trabalho junto com o Danilo — ele é especialista em tráfego pago e estrategista digital, ajuda empresas a venderem mais usando anúncio online.","Sou o Danilo, especialista em tráfego pago e estrategista digital — ajudo empresas a venderem mais usando anúncio online."],
- ["Se quiser conhecer o trabalho dele antes: ","Se quiser conhecer o meu trabalho antes: "],
- ["O Danilo apresenta estratégias novas pra isso numa reunião de 20 minutos","Eu apresento estratégias novas pra isso numa reunião de 20 minutos"],
- ["É pra marcar os 20 minutos com o Danilo e ver se faz sentido","É pra marcar os 20 minutos comigo e ver se faz sentido"],
- ["são três linhas e o site do Danilo.","são três linhas e o meu site."],
- [" no Instagram — 20 minutos com o Danilo"," no Instagram — 20 minutos de conversa"],
- ["Trabalho junto com o Danilo, especialista em tráfego pago e estrategista digital — ele ajuda empresas a venderem mais com anúncio online. O site dele, pra conhecer o trabalho: ","Sou especialista em tráfego pago e estrategista digital — ajudo empresas a venderem mais com anúncio online. Meu site, pra conhecer o trabalho: "],
- ["O que o Danilo mais ouve de quem anuncia é:","O que eu mais ouço de quem anuncia é:"],
- ["ele apresenta estratégias novas pra campanha de vocês, com exemplos de clientes que ele atende, e vocês avaliam","eu apresento estratégias novas pra campanha de vocês, com exemplos de clientes que eu atendo, e vocês avaliam"],
- ["que eu reservo com ele.","que eu reservo."],
- ["o Danilo faz isso em 20 minutos, apresenta estratégias novas e você compara.","eu faço isso em 20 minutos, apresento estratégias novas e você compara."],
- ["O site dele, pra conhecer o trabalho: ","Meu site, pra conhecer o trabalho: "],
- ["Se um dia quiser que o Danilo olhe a campanha de vocês","Se um dia quiser que eu olhe a campanha de vocês"],
- ["me chama aqui que eu reservo com o Danilo.","me chama aqui que eu reservo um horário."],
- ["proposta com valor quem monta é o Danilo, depois de entender a campanha de vocês","proposta com valor eu só monto depois de entender a campanha de vocês"],
- ["O que eu te mando agora é o site dele, pra você conhecer o trabalho: ","O que eu te mando agora é o meu site, pra você conhecer o trabalho: "],
- ["ele apresenta as estratégias, entende o que vocês precisam","eu apresento as estratégias, entendo o que vocês precisam"],
- ["ele te mostra as estratégias na prática e exemplos de clientes que ele atende","eu te mostro as estratégias na prática e exemplos de clientes que eu atendo"],
- ["O Danilo pega muito caso assim.","Eu pego muito caso assim."],
- ["O trabalho dele, pra você conhecer: ","O meu trabalho, pra você conhecer: "],
- ["Quem passa valor é o Danilo, porque muda conforme o que a empresa precisa e eu não quero te falar número errado.","Valor eu só passo depois de entender o que a empresa precisa, porque muda de caso pra caso e eu não quero te falar número errado."],
- ["marco os 20 minutos com ele: ele apresenta as estratégias","marco os 20 minutos: eu apresento as estratégias"],
- ["Sou o Danilo de novo, do time do Danilo.","Sou o Danilo de novo."],
- ["é justamente nisso que o Danilo trabalha. Se fizer sentido, ele apresenta estratégias novas","é justamente nisso que eu trabalho. Se fizer sentido, eu apresento estratégias novas"],
- ["Pra conhecer o trabalho dele: ","Pra conhecer o meu trabalho: "],
- ["20 minutos com o Danilo valem a pena: ele apresenta estratégias novas","20 minutos comigo valem a pena: eu apresento estratégias novas"],
- ["Se for dúvida do que o Danilo faz, os 20 minutos são exatamente pra ele te mostrar as estratégias na prática.","Se for dúvida do que eu faço, os 20 minutos são exatamente pra eu te mostrar as estratégias na prática."],
- /* retomada 2 (27/10) */
- ["Consigo reservar 20 minutinhos com o Danilo pra você amanhã","Consigo reservar 20 minutinhos pra você amanhã"],
- /* follow-up 3 (26/10, fora de uso) */
- ["É isso que o Danilo resolve com anúncio: colocar vocês na frente de quem já está procurando. Em 20 minutinhos ele te mostra como ficaria pra vocês.","É isso que eu resolvo com anúncio: colocar vocês na frente de quem já está procurando. Em 20 minutinhos eu te mostro como ficaria pra vocês."],
- /* leads do cadastro CNPJ (23/09) */
- ["O Danilo te mostra isso na prática: te fala por onde ele começaria pra vocês e mostra exemplos de clientes que ele atende e que aumentaram o faturamento. São 20 minutos, direto ao ponto. A agenda dele é apertada, por isso eu já deixo reservado","Eu te mostro isso na prática: te falo por onde eu começaria pra vocês e mostro exemplos de clientes que eu atendo e que aumentaram o faturamento. São 20 minutos, direto ao ponto. Minha agenda é apertada, por isso eu já deixo reservado"],
- ["O que o Danilo faz é colocar isso na frente de quem ainda não conhece vocês","O que eu faço é colocar isso na frente de quem ainda não conhece vocês"],
- /* Passo 2 (25/09): a apresentacao da segunda mensagem */
- ["sou do time do Danilo, ele é especialista em tráfego pago e ajuda empresas a venderem mais com anúncio online. O que ele faz é colocar isso na frente","sou especialista em tráfego pago e ajudo empresas a venderem mais com anúncio online. O que eu faço é colocar isso na frente"],
- ["sou do time do Danilo, ele é especialista em tráfego pago e ajuda empresas a venderem mais com anúncio online","sou especialista em tráfego pago e ajudo empresas a venderem mais com anúncio online"],
- ["é justamente nisso que o Danilo trabalha: fazer cliente novo chegar sem depender só de indicação. Se fizer sentido, ele te mostra por onde começaria","é justamente nisso que eu trabalho: fazer cliente novo chegar sem depender só de indicação. Se fizer sentido, eu te mostro por onde começaria"],
- ["Tô entrando em contato porque o Danilo trabalha com empresas como a de vocês.","Tô entrando em contato porque eu trabalho com empresas como a de vocês."],
- [" — 20 minutos com o Danilo\n\n"," — 20 minutos de conversa\n\n"],
- /* 6a e 6d (07/10) */
- ["Em 20 minutos por vídeo o Danilo compartilha a tela, mostra cases de sucesso e onde vocês podem vender mais","Em 20 minutos por vídeo eu compartilho a tela, mostro cases de sucesso e onde vocês podem vender mais"],
- ["Estou entrando em contato porque o Danilo trabalha com empresas como a ","Estou entrando em contato porque eu trabalho com empresas como a "],
- ["São 20 minutos por vídeo com quem investe no tráfego: ele compartilha a tela, mostra cases de sucesso de clientes que atende e onde vocês podem vender mais com anúncio.","São 20 minutos por vídeo com quem investe no tráfego: eu compartilho a tela, mostro cases de sucesso de clientes que atendo e onde vocês podem vender mais com anúncio."],
- /* 5b e 5j (07/10) */
- ["O Danilo te chama nesse número, por chamada de vídeo. Em 20 minutos ele compartilha a tela do computador dele, te mostra cases de sucesso de clientes que atende e onde vocês podem vender mais com anúncio.",
-  "Eu te chamo nesse número, por chamada de vídeo. Em 20 minutos compartilho a tela do meu computador, te mostro cases de sucesso de clientes que atendo e onde vocês podem vender mais com anúncio."],
- ["O Danilo compartilha a tela do computador dele, te mostra cases de sucesso de clientes que atende e onde vocês podem vender mais com anúncio.",
-  "Eu compartilho a tela do meu computador, te mostro cases de sucesso de clientes que atendo e onde vocês podem vender mais com anúncio."],
- /* 3c (07/10) */
- ["Se um dia quiser dar uma olhada no trabalho do Danilo, o site dele é esse: ","Se quiser dar uma olhada no meu trabalho, o site é esse: "],
- /* 2a (07/10) */
- ["Te proponho o seguinte: 20 minutos por vídeo com o Danilo, que é quem cuida do tráfego aqui. Ele compartilha a tela do computador dele, te mostra cases de sucesso de clientes que atende e como vocês podem vender mais com anúncio, sem depender só de indicação.",
-  "Te proponho o seguinte: 20 minutos por vídeo. Eu compartilho a tela do meu computador, te mostro cases de sucesso de clientes que atendo e como vocês podem vender mais com anúncio, sem depender só de indicação."]
 ];
 function vozDoDanilo(t){
   t=String(t||"");
@@ -1034,23 +1011,23 @@ var LEAD_EXEMPLO={empresa:"Carros De March",nicho:"Automotivo",
 
 var BIBLIOTECA=[
  ["Seu papel aqui (leia antes de tudo)",
-  "Você não é o gestor de tráfego. Mas também não é pra soar como vendedor.\n\nSeu papel é de quem viu o anúncio da empresa, achou que tem potencial, e conhece a pessoa certa pra isso — o Danilo.\n\nSeu trabalho termina quando você marca 20 minutos entre quem paga a campanha e o Danilo — com dia, data, hora e confirmação. Não quando manda muitas mensagens.",
+  "Você não é o gestor de tráfego. Mas também não é pra soar como vendedor.\n\nVocê é da Novant: viu a empresa, achou que ela tem potencial e quer colocar o dono frente a frente com quem resolve — um especialista da Novant.\n\nSeu trabalho termina quando você marca 20 minutos entre quem paga a campanha e um especialista da Novant — com dia, data, hora e confirmação. Não quando manda muitas mensagens.",
   "A reunião precisa ser com quem investe no tráfego: é essa pessoa que decide se faz sentido investir e trazer um gestor de tráfego novo. Marcar com quem não decide é reunião perdida."],
 
  ["A sequência, passo a passo (fluxo de 14/09)",
-  "1. Abertura (texto de 07/10): quem você é, como chegou até a empresa, o que a gente faz, e a pergunta — “Vocês já investem em anúncios no Instagram?”. Tudo numa mensagem.\n2. Ele responde. Você valida em uma linha e convida: 20 minutos por vídeo, tela compartilhada, cases de sucesso e onde dá pra vender mais, “amanhã de manhã ou de tarde?”.\n3. Ele propõe dia → você pede manhã ou tarde → ele dá a hora → você fecha com dia, data, hora e canal, numa mensagem que fica salva na conversa dele.\n4. Véspera (peça o “ok”) e uma hora antes.\n\nTrês regras que valem em todas as etapas: nunca diga que o anúncio tem erro ou defeito (nada de print); nunca diga “sem compromisso”; e o site do Danilo só vai quando a pessoa pede pra conhecer o trabalho, ou na mensagem que fecha a reunião — "+SITE_DANILO,
-  "A pergunta descreve o que todo mundo que faz tráfego vive, então o dono reconhece na hora. E o convite mostra que o Danilo entende de funil, remarketing e de lead barato que não é lead bom — é isso que separa ele de quem “impulsiona post”."],
+  "1. Abertura (texto de 07/10): quem você é, como chegou até a empresa, o que a gente faz, e a pergunta — “Vocês já investem em anúncios no Instagram?”. Tudo numa mensagem.\n2. Ele responde. Você valida em uma linha e convida: 20 minutos por vídeo, tela compartilhada, cases de sucesso e onde dá pra vender mais, “amanhã de manhã ou de tarde?”.\n3. Ele propõe dia → você pede manhã ou tarde → ele dá a hora → você fecha com dia, data, hora e canal, numa mensagem que fica salva na conversa dele.\n4. Véspera (peça o “ok”) e uma hora antes.\n\nTrês regras que valem em todas as etapas: nunca diga que o anúncio tem erro ou defeito (nada de print); nunca diga “sem compromisso”; e o site da Novant só vai quando a pessoa pede pra conhecer o trabalho, ou na mensagem que fecha a reunião — "+SITE_NOVANT,
+  "A pergunta descreve o que todo mundo que faz tráfego vive, então o dono reconhece na hora. E o convite mostra que a Novant entende de funil, remarketing e de lead barato que não é lead bom — é isso que separa a Novant de quem “impulsiona post”."],
 
  ["Como falar — o tom certo",
-  "Nem formal demais, nem íntimo demais. Fale como você falaria com um conhecido de trabalho.\n\nPODE: \"oi, tudo bem?\", \"deixa eu te perguntar\", \"20 minutos\", \"de manhã ou de tarde?\", \"eu já deixo reservado\".\n\nEVITE: \"prezado\", \"venho por meio desta\", \"segue em anexo\", \"nossa solução\", \"potencializar resultados\", \"escalar seu faturamento\", \"lead desqualificado\".\n\nEVITE TAMBÉM: encher de número e porcentagem. Você não é analista, é gente conversando. Se a pessoa quiser número, o Danilo mostra na reunião.",
+  "Nem formal demais, nem íntimo demais. Fale como você falaria com um conhecido de trabalho.\n\nPODE: \"oi, tudo bem?\", \"deixa eu te perguntar\", \"20 minutos\", \"de manhã ou de tarde?\", \"eu já deixo reservado\".\n\nEVITE: \"prezado\", \"venho por meio desta\", \"segue em anexo\", \"nossa solução\", \"escalar seu faturamento\", \"lead desqualificado\".\n\nEVITE TAMBÉM: encher de número e porcentagem. Você não é analista, é gente conversando. Se a pessoa quiser número, o especialista mostra na reunião.",
   "Linguagem corporativa cria distância e faz a mensagem parecer disparo automático. Excesso de métrica faz parecer auditoria. O ponto de equilíbrio é conversa de gente que entende do assunto — é isso que faz o dono responder no meio do dia corrido dele."],
 
- ["Quem é o Danilo (decore isso)",
-  "O Danilo é especialista em tráfego pago e estrategista digital. Ele ajuda empresas a venderem mais usando anúncio online.\n\nUse essa frase inteira quando falar dele. Não invente título, não fale \"agência\", não fale \"empresa de marketing\".\n\nO site dele, pra mandar sempre que a pessoa quiser conhecer o trabalho: "+SITE_DANILO,
-  "Uma descrição só, sempre igual, dita com naturalidade. Quando cada vendedor apresenta o Danilo de um jeito, o posicionamento se dilui e a autoridade dele cai antes mesmo da reunião começar."],
+ ["Quem é a Novant (decore isso)",
+  "A Novant é "+QUEM_E_NOVANT+".\n\nUse essa frase inteira quando falar da Novant. Não invente título, não prometa resultado.\n\nVocê fala em nome da Novant: não cite nome de pessoa da empresa. Quem faz a reunião é \"um especialista da Novant\".\n\nO site, pra mandar sempre que a pessoa quiser conhecer o trabalho: "+SITE_NOVANT,
+  "Uma descrição só, sempre igual, dita com naturalidade. Quando cada vendedor apresenta a Novant de um jeito, o posicionamento se dilui e a autoridade cai antes mesmo da reunião começar."],
 
  ["Abertura — WhatsApp (três versões em rodízio)",
-  "— versão A —\n\n"+msgWhats({versao:0},"Markus")+"\n\n— versão B —\n\n"+msgWhats({versao:1},"Markus")+"\n\n— versão C —\n\n"+msgWhats({versao:2},"Markus"),
+  "— versão A —\n\n"+msgWhats({versao:0},"Felipe")+"\n\n— versão B —\n\n"+msgWhats({versao:1},"Felipe")+"\n\n— versão C —\n\n"+msgWhats({versao:2},"Felipe"),
   "Texto de 07/10, igual pra todo lead: seu nome, como você chegou até a empresa, o que a gente faz e a pergunta — tudo numa mensagem. O Radar só troca o nome de quem manda. Não acrescente frase, não mande áudio, não mande foto."],
 
  ["Onde mandar: só WhatsApp (desde 25/09)",
@@ -1058,16 +1035,16 @@ var BIBLIOTECA=[
   "Um canal só deixa a conversa num lugar, com o histórico que o Radar acompanha. E evita que a mesma empresa receba a mesma abordagem por dois caminhos, que é o que faz a pessoa denunciar."],
 
  ["Abertura e segunda mensagem (textos de 07/10)",
-  msgWhats({empresa:"Coutinho Veiculos",nicho:"Automotivo",cidade:"Fortaleza, CE",fonte:"cnpj"},"Markus")+
+  msgWhats({empresa:"Coutinho Veiculos",nicho:"Automotivo",cidade:"Fortaleza, CE",fonte:"cnpj"},"Felipe")+
   "\n\n— se ele responder que é por indicação: —\n\n"+TXT_SO_INDICACAO+
   "\n\n— se ele responder que já anunciam, ou os dois: —\n\n"+TXT_JA_ANUNCIA_POUCO+
   "\n\n— se ele perguntar “quem é?”, “por quê?” ou “sobre o quê?”: —\n\n"+txtQuemE({cidade:"Fortaleza, CE"})+
   "\n\n— depois da segunda pergunta, se ele disser que pergunta o preço e some ou que nem é o cliente certo, use as respostas de sempre (logo abaixo). —",
-  "Esses leads vieram do cadastro de empresas, não da Biblioteca de Anúncios: a gente não sabe se anunciam. Desde 07/10 a primeira mensagem é a mesma de todo lead: seu nome, como você chegou até a empresa, o que a gente faz e uma pergunta que se responde com uma palavra. Sem link e sem o nome da empresa. "+DICA_NOME_BIO+" Número novo que manda link pra quem não conhece e não recebe resposta é o que o WhatsApp derruba. O Danilo entra na segunda mensagem, depois que ele respondeu: é aí que você se apresenta como do time dele. Mande exatamente o texto do Radar, sem frase a mais, sem áudio e sem foto, e espere a resposta antes de mandar qualquer outra coisa."],
+  "Esses leads vieram do cadastro de empresas, não da Biblioteca de Anúncios: a gente não sabe se anunciam. Desde 07/10 a primeira mensagem é a mesma de todo lead: seu nome, como você chegou até a empresa, o que a gente faz e uma pergunta que se responde com uma palavra. Sem link e sem o nome da empresa. "+DICA_NOME_BIO+" Número novo que manda link pra quem não conhece e não recebe resposta é o que o WhatsApp derruba. Na segunda mensagem, depois que ele respondeu, é que você explica o que a Novant faz. Mande exatamente o texto do Radar, sem frase a mais, sem áudio e sem foto, e espere a resposta antes de mandar qualquer outra coisa."],
 
  ["Ele respondeu: “pergunta o preço e some” — valide e convide",
   TXT_PRECO_SOME,
-  "Uma linha reconhecendo o que ele disse, duas linhas mostrando que tráfego é funil e remarketing (não turbinar post), e o convite: o Danilo mostra na prática, com exemplos de clientes, em 20 minutos. A agenda apertada é dita como fato e como motivo pra reservar já. O terceiro bloco é igual em todas as respostas — é o que você decora."],
+  "Uma linha reconhecendo o que ele disse, duas linhas mostrando que tráfego é funil e remarketing (não turbinar post), e o convite: um especialista da Novant mostra na prática, com exemplos de clientes, em 20 minutos. A agenda apertada é dita como fato e como motivo pra reservar já. O terceiro bloco é igual em todas as respostas — é o que você decora."],
 
  ["Ele respondeu: “nem é o cliente que a gente quer” — valide e convide",
   TXT_CLIENTE_ERRADO,
@@ -1099,14 +1076,14 @@ var BIBLIOTECA=[
 
  ["Depois que marcou: o que fazer no Radar",
   TXT_DEPOIS_MARCOU,
-  "Sem o clique em REUNIÃO MARCADA a reunião não existe pro Danilo e não sobe o ranking. Sem dia e hora na anotação o Radar não consegue te lembrar da confirmação. Sem o resumo o Danilo entra na chamada sem saber o que o dono disse."],
+  "Sem o clique em REUNIÃO MARCADA a reunião não existe pro gestor e não conta no ranking da semana. Sem dia e hora na anotação o Radar não consegue te lembrar da confirmação. Sem o resumo o especialista entra na chamada sem saber o que o dono disse."],
 
  ["Caiu na recepção — “sobre o quê?”, “quem é?”, “vou ver com o responsável”",
-  txtRecepcaoQuem(LEAD_EXEMPLO,"Markus"),
-  "Nove em cada dez leads chegam sem contato direto. Aqui você se apresenta inteiro — quem é, o Danilo e a pergunta, sem link — e só no fim pede o contato, amarrado ao motivo: a reunião precisa ser com quem paga a campanha, porque é quem decide. Não diga “queria falar com quem cuida da campanha” logo de cara."],
+  txtRecepcaoQuem(LEAD_EXEMPLO,"Felipe"),
+  "Nove em cada dez leads chegam sem contato direto. Aqui você se apresenta inteiro — quem é, a Novant e a pergunta, sem link — e só no fim pede o contato, amarrado ao motivo: a reunião precisa ser com quem paga a campanha, porque é quem decide. Não diga “queria falar com quem cuida da campanha” logo de cara."],
 
  ["Recepção — ela vai encaminhar / pediu e-mail / disse que não tem interesse",
-  txtRecepcaoEncaminha("Markus")+"\n\n— se ela pedir e-mail: —\n\n"+TXT_RECEPCAO_EMAIL+"\n\n— o e-mail que vai (só isto): —\n\n"+txtEmail(LEAD_EXEMPLO,"Markus")+"\n\n— se ela disser “não temos interesse”: —\n\n"+TXT_RECEPCAO_SEM_INTERESSE,
+  txtRecepcaoEncaminha("Felipe")+"\n\n— se ela pedir e-mail: —\n\n"+TXT_RECEPCAO_EMAIL+"\n\n— o e-mail que vai (só isto): —\n\n"+txtEmail(LEAD_EXEMPLO,"Felipe")+"\n\n— se ela disser “não temos interesse”: —\n\n"+TXT_RECEPCAO_SEM_INTERESSE,
   "Se ela vai encaminhar, marque “Recepção vai encaminhar” e o Radar traz o lead de volta em dois dias; nesse dia, uma vez só: “"+TXT_RECEPCAO_FUP+"” Depois disso, “Não é o decisor” e siga. Se ela disse que não tem interesse, agradeça, marque “Não tem interesse” e siga — sem toque depois."],
 
  ["Não respondeu — o follow-up único (2 dias depois)",
@@ -1119,7 +1096,7 @@ var BIBLIOTECA=[
 
  ["Retomada 2, a última (2 dias depois da 1)",
   TXT_RET2,
-  "Fecha com o horário, como a reserva com o Danilo. Depois dela a cadência encerra; se ele voltar a responder, marque “Respondeu, conversando” e as duas retomadas recomeçam."],
+  "Fecha com o horário, como a reserva com o especialista. Depois dela a cadência encerra; se ele voltar a responder, marque “Respondeu, conversando” e as duas retomadas recomeçam."],
 
  ["Se ele responder: já tenho agência / gestor",
   TXT_JA_TEM,
@@ -1150,7 +1127,7 @@ var BIBLIOTECA=[
   "Você NÃO passa preço, nunca. Mas fugir da pergunta queima confiança. A régua do CLT deixa a pessoa se autoqualificar sem ancorar número — e a diferença é que esse “funcionário” sai pra buscar cliente, é mídia, e ainda constrói autoridade. Feche com as duas opções de horário."],
 
  ["A frase mais importante: investimento não é gasto",
-  "Deixa eu te falar uma coisa antes de qualquer número.\n\nMarketing não é gasto. Gasto é dinheiro que sai e não volta — conta de luz, aluguel. Investimento é dinheiro que sai pra trazer gente que hoje não te conhece.\n\nQuando o anúncio tá certo, ele não custa: ele se paga. O problema é que ninguém mede, então parece despesa.\n\nÉ exatamente isso que o Danilo mostra na conversa: quanto você coloca e quanto volta.",
+  "Deixa eu te falar uma coisa antes de qualquer número.\n\nMarketing não é gasto. Gasto é dinheiro que sai e não volta — conta de luz, aluguel. Investimento é dinheiro que sai pra trazer gente que hoje não te conhece.\n\nQuando o anúncio tá certo, ele não custa: ele se paga. O problema é que ninguém mede, então parece despesa.\n\nÉ exatamente isso que a Novant mostra na conversa: quanto você coloca e quanto volta.",
   "Use essa fala sempre que o dono tratar o valor como custo — e ele vai tratar. Enquanto ele pensar “quanto isso me tira por mês”, qualquer preço é caro. Quando ele passa a pensar “quanto isso me traz por mês”, o preço vira conta."],
 
  ["\"Não me chama mais\"",
@@ -1158,7 +1135,7 @@ var BIBLIOTECA=[
   "Pare na hora e marque “Pediu pra não contatar”. É LGPD, não gentileza."],
 
  ["O que nunca fazer",
-  "• NUNCA diga que o anúncio tem erro, defeito ou problema. Não mande print. O sinal que o Radar mostra no cartão é só pra você.\n• NUNCA passe valor. Nem \"a partir de\", nem \"gira em torno de X reais\". Quem apresenta preço é o Danilo, na reunião. Você só dá a régua do CLT.\n• Não diga “sem compromisso”. A reunião tem valor e a agenda do Danilo é apertada.\n• Não termine o convite sem duas opções de horário. “Pode ser essa semana?” recebe “semana que vem”.\n• Não escreva “vou encaminhar seu contato pro Danilo” sem antes fixar dia, data, hora e que ele chama nesse número.\n• Não pule a confirmação da véspera. Reunião sem “ok” é no-show.\n• Não insista com quem disse “a gente faz por dentro”, “não é prioridade” ou “tá vindo bem”. Agradeça e siga.\n• Não prometa proposta, resultado, prazo ou número de clientes.\n• Não mande áudio no primeiro contato. Não mande portfólio nem apresentação. O site do Danilo só vai quando a pessoa pede pra conhecer o trabalho, ou quando a reunião fecha.\n• Não insista depois do último toque: um follow-up para quem não respondeu, duas retomadas para quem respondeu e parou. Marque “Não respondeu” e siga.\n• Se pedirem pra parar, pare na hora. Isso é LGPD, não gentileza.",
+  "• NUNCA diga que o anúncio tem erro, defeito ou problema. Não mande print. O sinal que o Radar mostra no cartão é só pra você.\n• NUNCA passe valor. Nem \"a partir de\", nem \"gira em torno de X reais\". Quem apresenta preço é o especialista da Novant, na reunião. Você só dá a régua do CLT.\n• Não diga “sem compromisso”. A reunião tem valor e a agenda do especialista é apertada.\n• Não termine o convite sem duas opções de horário. “Pode ser essa semana?” recebe “semana que vem”.\n• Não escreva “vou encaminhar seu contato pro especialista” sem antes fixar dia, data, hora e que ele chama nesse número.\n• Não pule a confirmação da véspera. Reunião sem “ok” é no-show.\n• Não insista com quem disse “a gente faz por dentro”, “não é prioridade” ou “tá vindo bem”. Agradeça e siga.\n• Não prometa proposta, resultado, prazo ou número de clientes.\n• Não mande áudio no primeiro contato. Não mande portfólio nem apresentação. O site da Novant só vai quando a pessoa pede pra conhecer o trabalho, ou quando a reunião fecha.\n• Não insista depois do último toque: um follow-up para quem não respondeu, duas retomadas para quem respondeu e parou. Marque “Não respondeu” e siga.\n• Se pedirem pra parar, pare na hora. Isso é LGPD, não gentileza.",
   "Os três primeiros da agenda são os que mais custaram nos prints: uma reunião ficou em “semana que vem” e a outra saiu sem dia, hora e canal escritos. Valor solto por WhatsApp vira âncora e mata a reunião antes de nascer."]
 ];
 
@@ -1676,7 +1653,7 @@ document.addEventListener("focusout",function(){
   setTimeout(function(){ if(RENDER_PEND&&!digitando()) render(); },60);
 });
 
-var VERSAO_RADAR="27/10/2026 - três aberturas em rodízio, 1 follow-up pra quem não respondeu e 2 retomadas pra quem respondeu, Follow-up do dia no modelo da Good Film";
+var VERSAO_RADAR="30/11/2026 - scripts em nome da Novant, equipe nova e ranking da semana para todos";
 /* ---------- gate: quem e voce ---------- */
 function entrarComo(p){
   try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
@@ -2099,7 +2076,8 @@ function shell(){
   }
   abas.push(["leads",v.gestor?"Todos os leads":"Meus leads",nNovos]);
   abas.push(["followups","Follow-ups",nFup]);
-  abas.push(v.gestor?["ranking","Ranking",null]:["resumo","Resumo do dia",null]);
+  abas.push(["ranking",v.gestor?"Ranking":"Ranking da semana",null]);
+  if(!v.gestor) abas.push(["resumo","Resumo do dia",null]);
   abas.push(["scripts","Scripts",null]);
   if(v.gestor){ abas.push(["gerencial","Gerencial",null]); abas.push(["historico","Histórico",null]); }
 
@@ -2204,10 +2182,11 @@ function viewLeads(main,proprio){
         ? ("Visão do time inteiro. Ainda sem a primeira mensagem: "+naFila+" de "+meus.length+" na base. "+(fupDia?"Hoje é dia de follow-up (terça e quinta): ninguém recebe lead novo. ":"Cada vendedor faz primeiro os follow-ups vencidos e só então recebe a sua cota de leads novos. ")+"Lead novo só volta a entrar na base quando essa fila zerar. O nome do vendedor responsável aparece em cada linha.")
         : v.gestor
         ? ("Sua fila pessoal. "+diaTxt+"; "+filaTxt+". Os textos do cartão já saem na sua voz, e o que você marcar aqui entra no ranking e no histórico como o dos vendedores.")
-        : (diaTxt+"; "+filaTxt+". Seu objetivo em cada um é marcar 20 minutinhos entre o dono e o Danilo — você não apresenta valor.")})
+        : (diaTxt+"; "+filaTxt+". Seu objetivo em cada um é marcar 20 minutinhos entre o dono e um especialista da Novant — você não apresenta valor.")})
     ]),
     quotaBox
   ]));
+  if(!v.gestor){ var faixaRk=faixaRanking(); if(faixaRk) main.appendChild(faixaRk); }
   /* O dia em dois passos, na fila propria (vendedor, ou o gestor em "Meus
      leads"): primeiro os follow-ups de hoje, depois os leads novos. O passo 2
      so abre quando o passo 1 termina. */
@@ -2388,12 +2367,12 @@ function linha(l,v){
 
 /* quais mensagens do cartao estao abertas (chave: lead + titulo) */
 var MSG_ABERTAS={};
-/* o site do Danilo, escrito por extenso e com botao de copiar */
+/* o site da Novant, escrito por extenso e com botao de copiar */
 function linhaSite(meu){
   return el("div",{class:"siterow"},[
-    el("span",{class:"eyebrow",text:meu?"Seu site":"Site do Danilo"}),
-    el("a",{href:SITE_DANILO,target:"_blank",rel:"noopener",text:SITE_DANILO}),
-    el("button",{class:"copiar",onclick:function(){copiar(SITE_DANILO)}},[document.createTextNode("copiar link")])
+    el("span",{class:"eyebrow",text:"Site da Novant"}),
+    el("a",{href:SITE_NOVANT,target:"_blank",rel:"noopener",text:SITE_NOVANT}),
+    el("button",{class:"copiar",onclick:function(){copiar(SITE_NOVANT)}},[document.createTextNode("copiar link")])
   ]);
 }
 function corpo(l,dono,st){
@@ -2555,7 +2534,7 @@ function corpo(l,dono,st){
     seEle("Disse que tá vindo bem — só isto, sem convite; se ele engatar, convide",TXT_VINDO_BEM),
     sub("Marcando a reunião"),
     seEle("Ele propôs um dia — peça manhã ou tarde",TXT_PROPOS_DIA),
-    seEle("Ele deu o horário — feche com dia, data, hora e como o Danilo chama",TXT_FECHAR_AGENDA),
+    seEle("Ele deu o horário — feche com dia, data, hora e como o especialista chama",TXT_FECHAR_AGENDA),
     seEle("Ele foi vago — “semana que vem”, “depois te falo”",TXT_VAGO),
     seEle("Não confirmou o horário — no dia seguinte, uma vez",TXT_VAGO_FUP),
     seEle((vesperaVez?"HOJE: confirmação da véspera":"Véspera — confirmação obrigatória, peça o “ok”"),TXT_VESPERA,vesperaVez),
@@ -2594,7 +2573,7 @@ function corpo(l,dono,st){
   var mensagens=el("div",{class:"cardbox full"},[
     el("div",{class:"cb-head"},[
       el("b",{text:"Mensagens prontas — copie e cole"}),
-      el("span",{text:(souDanilo?"Os textos já estão na sua voz, em primeira pessoa. ":"")+
+      el("span",{text:
         "Toque no título pra ler o texto, ou direto em “copiar”. Mande do jeito que está: sem áudio, sem foto, sem frase a mais. Mandou? Classifique lá em cima e pare — duas mensagens seguidas derrubam a chance de resposta."}),
       el("button",{class:"copiar",onclick:function(){
         var ds=mensagens.querySelectorAll("details"), abrir=false, i;
@@ -2633,7 +2612,7 @@ function corpo(l,dono,st){
       el("b",{text:"Como ficou esta conversa?"}),
       el("span",{text:souDanilo
         ? "Mandou a mensagem ou ele respondeu? Um clique guarda o resultado na sua fila e no histórico."
-        : "Mandou a mensagem ou ele respondeu? Um clique aqui guarda o resultado e avisa o Danilo."})
+        : "Mandou a mensagem ou ele respondeu? Um clique aqui guarda o resultado, avisa o gestor e conta no ranking da semana."})
     ]),
     situacao,clas,dicaReuniao,nota
   ]);
@@ -2707,7 +2686,7 @@ function itemFollowup(l){
 function linhaFollowup(it){
   var l=it.l, reg=it.reg, p=it.p, v=STATE.vend, dias=it.venc?diasDesde(it.venc):null;
   var tipos={fria:"Não respondeu · follow-up único",quente:p?"Respondeu e parou · "+rotuloPasso(p):"Respondeu e parou",
-             recepcao:"Recepção · cobrar o retorno",proposta:"Com o Danilo · conferir",reuniao:"Reunião · confirmar"};
+             recepcao:"Recepção · cobrar o retorno",proposta:"Com o especialista · conferir",reuniao:"Reunião · confirmar"};
   var tipoTxt=it.feito?(it.tipo==="quente"?(reg.s==="ret1"?"Retomada 1 enviada":"Retomada 2 enviada"):"Follow-up enviado"):tipos[it.tipo];
   var due=it.feito?el("span",{class:"due ok",text:"feito hoje · "+(it.venc?"próxima "+dataBR(it.venc):"era o último")})
     :dias===null?null:dias>0?el("span",{class:"due atr",text:dias===1?"atrasado 1 dia":"atrasado "+dias+" dias"})
@@ -2821,9 +2800,14 @@ function estatVend(p){
   return s;
 }
 function viewRanking(main){
-  main.appendChild(el("div",{class:"page-head"},[el("div",{},[
-    el("h1",{text:"Ranking do time"}),
-    el("p",{text:"Ordenado por reuniões marcadas — é isso que o vendedor entrega. Volume de mensagem sozinho não sobe ninguém aqui."})
+  painelRankingSemana(main);
+  if(STATE.vend&&STATE.vend.gestor) viewTime(main);
+}
+/* so o gestor ve: o acompanhamento do dia e do mes, por vendedor */
+function viewTime(main){
+  main.appendChild(el("div",{class:"page-head rk-sec"},[el("div",{},[
+    el("h2",{text:"Acompanhamento do time · só o gestor vê"}),
+    el("p",{text:"O dia de hoje e o mês de cada vendedor, ordenado por reuniões marcadas."})
   ])]));
   var reps=ativos();
   var linhas=reps.map(function(p){return {p:p,s:estatVend(p)}});
@@ -2886,39 +2870,6 @@ function viewRanking(main){
   main.appendChild(el("div",{class:"tablewrap"},[tb]));
   if(!reps.length) main.appendChild(el("div",{class:"empty",text:"Cadastre a equipe na aba Equipe."}));
 
-  var fora=exVend();
-  if(fora.length){
-    var pe=el("div",{class:"panel"},[
-      el("h2",{text:"Quem ja saiu do time"}),
-      el("p",{class:"hint",text:"Fora do ranking porque nao trabalha mais a base, mas o que estas pessoas produziram continua contando para o time e para o historico do mes."})
-    ]);
-    var te=el("table");
-    te.appendChild(el("thead",{},[el("tr",{},[
-      el("th",{text:"Vendedor"}),el("th",{class:"num",text:"Contatos"}),
-      el("th",{class:"num",text:"Resp."}),el("th",{class:"num",text:"Reunioes"}),
-      el("th",{class:"num",text:"Fechados"}),el("th",{class:"num",text:"Em aberto"})
-    ])]));
-    var tbe=el("tbody");
-    fora.forEach(function(p){
-      var e=estatVend(p);
-      tbe.appendChild(el("tr",{},[
-        el("td",{},[el("div",{style:"display:flex;align-items:center;gap:8px"},[
-          el("span",{class:"av",style:"background:"+corDe(p.id)+";width:22px;height:22px;font-size:9.5px;opacity:.6",
-            text:iniciais(p.nome)}),
-          el("span",{},[el("div",{style:"font-weight:600",text:p.nome}),
-            el("div",{style:"font-size:11px;color:var(--text-3)",
-              text:"saiu"+(p.saiu?" em "+dataBR(p.saiu):"")+" · fila redistribuida"})])])]),
-        el("td",{class:"num",text:String(e.contatados)}),
-        el("td",{class:"num",text:e.contatados?Math.round(e.taxa*100)+"%":"—"}),
-        el("td",{class:"num",text:String(e.reunioes)}),
-        el("td",{class:"num",style:e.fechados?"color:var(--ok);font-weight:600":"",text:String(e.fechados)}),
-        el("td",{class:"num",text:String(e.abertos)})
-      ]));
-    });
-    te.appendChild(tbe);
-    pe.appendChild(el("div",{class:"tablewrap"},[te]));
-    main.appendChild(pe);
-  }
 }
 function stat(rot,val,sub){
   return el("div",{class:"stat"},[el("div",{class:"eyebrow",text:rot}),
@@ -2934,13 +2885,13 @@ function viewScripts(main){
 
   main.appendChild(el("div",{class:"regra"},[
     el("b",{text:"As três regras que não se quebram"}),
-    el("div",{html:"<b style='display:inline;font-size:13px;letter-spacing:0;text-transform:none'>1.</b> Você não vende, você marca reunião. O Danilo apresenta valor, você não. "+
+    el("div",{html:"<b style='display:inline;font-size:13px;letter-spacing:0;text-transform:none'>1.</b> Você não vende, você marca reunião. O especialista da Novant apresenta valor, você não. "+
       "<br><b style='display:inline;font-size:13px;letter-spacing:0;text-transform:none'>2.</b> Se perguntarem preço, dê só a régua: fica na faixa de contratar um CLT. Nunca um número."+
-      "<br><b style='display:inline;font-size:13px;letter-spacing:0;text-transform:none'>3.</b> Nunca diga que o anúncio tem erro ou defeito. Nada de print. O site do Danilo só vai quando a pessoa pede, ou quando a reunião fecha."})
+      "<br><b style='display:inline;font-size:13px;letter-spacing:0;text-transform:none'>3.</b> Nunca diga que o anúncio tem erro ou defeito. Nada de print. O site da Novant só vai quando a pessoa pede, ou quando a reunião fecha."})
   ]));
 
   main.appendChild(el("div",{class:"panel"},[
-    el("h2",{text:"Site do Danilo"}),
+    el("h2",{text:"Site da Novant"}),
     el("p",{class:"hint",text:"É o link que vai nas mensagens. Copie daqui sempre que precisar mandar."}),
     linhaSite(!!(STATE.vend&&ehDanilo(STATE.vend.id)))
   ]));
@@ -2963,7 +2914,7 @@ function viewResumo(main){
   var v=STATE.vend;
   main.appendChild(el("div",{class:"page-head"},[el("div",{},[
     el("h1",{text:"Resumo do dia"}),
-    el("p",{text:"No fim do seu dia, copie este resumo e cole no grupo do WhatsApp. É assim que o Danilo enxerga o seu trabalho e monta o ranking."})
+    el("p",{text:"No fim do seu dia, copie este resumo e cole no grupo do WhatsApp. É assim que o Danilo acompanha o seu dia. O ranking da semana é automático: sai do que você marca no Radar."})
   ])]));
   var txt=resumoDoDia();
   main.appendChild(el("div",{class:"panel"},[
@@ -4377,6 +4328,229 @@ FILA_H.forEach(function(x){ if(x && x.vend && x.lead && String(x.ev||"").indexOf
 carregarPrimeiros();
 aplicarDono();
 
+/* ============================================================
+   RANKING DA SEMANA (30/11/2026, pedido do Danilo)
+   ------------------------------------------------------------
+   Todo mundo ve: vendedor e gestor. Duas listas lado a lado, da semana
+   (segunda a domingo; zera toda segunda): quem mais mandou mensagem e quem
+   mais marcou reuniao. Toda semana o melhor leva uma bonificacao.
+   - Mensagens = 1a mensagem, follow-up e retomada marcados no Radar. O mesmo
+     lead conta uma vez por etapa (clicar duas vezes nao vale dois).
+   - Reunioes = leads marcados como REUNIAO MARCADA na semana.
+   Sai da colecao "historico" (um clique = um toque, com vendedor e data). O
+   vendedor so le a propria fila na "atividade"; aqui ele le os toques de
+   todos, da segunda da semana passada pra ca. O aparelho guarda o que ja leu
+   (IndexedDB) e depois so pede o que chegou: cada documento lido conta na
+   cota gratis do Firebase. A equipe nova comeca na quarta, 02/12/2026
+   (RANKING_DESDE): nada de antes conta.
+   ============================================================ */
+var RANKING_DESDE="2026-12-02";
+var RK_MSG=["contatado","fup1","fup2","fup3","fup4","ret1","ret2"];
+var RK={ linhas:null, marca:"", ok:null, erro:"", lidoAs:"", carregando:false, em:0 };
+var RK_CACHE="ranking_v1_"+FB.projeto, RK_MS=3*60*1000;
+var MEDALHA=["🥇","🥈","🥉"];
+function rkDesde(){ var d=somaDiasLocal(inicioSemana(HOJE),-7); return d<RANKING_DESDE?RANKING_DESDE:d; }
+function carregarRanking(forcar){
+  if(!STATE.vend) return Promise.resolve(false);
+  if(!bancoConfigurado()){ RK.ok=false; RK.erro="sem banco configurado"; if(RK.linhas===null) RK.linhas=[]; return Promise.resolve(false); }
+  if(RK.carregando) return Promise.resolve(false);
+  if(!forcar && RK.linhas!==null && Date.now()-RK.em<RK_MS) return Promise.resolve(false);
+  RK.carregando=true; RK.em=Date.now();
+  var desde=rkDesde(), primeira=RK.linhas===null;
+  var base=(RK.linhas!==null && RK.marca) ? Promise.resolve(null) : cacheLer(RK_CACHE);
+  return base.then(function(c){
+    if(c && Array.isArray(c.linhas) && c.marca && c.desde && c.desde<=desde){
+      RK.linhas=c.linhas.map(function(a){ return {ev:a[0],vend:a[1],lead:a[2],s:a[3],d:a[4]}; });
+      RK.marca=c.marca;
+    }
+    /* primeira leitura do aparelho: tudo desde a vespera do inicio (a folga cobre o fuso) */
+    var apos=RK.marca ? menosMinutos(RK.marca,5) : new Date(somaDiasLocal(desde,-1)+"T00:00:00").toISOString();
+    return fsConsulta("historico",[fDepois("t",apos)],["t"]);
+  }).then(function(novas){
+    var lista=(RK.linhas||[]).filter(function(x){ return x.d>=desde; }), pos={}, n=0;
+    var maxT=Date.parse(RK.marca)||0;
+    lista.forEach(function(x,i){ pos[x.ev]=i; });
+    (novas||[]).forEach(function(x){
+      if(!x||!x.ev) return;
+      var tt=Date.parse(x.t||""); if(tt>maxT) maxT=tt;
+      var d=String(x.d||"").slice(0,10)||String(x.ts||"").slice(0,10);
+      if(!d||d<desde) return;
+      var lin={ev:x.ev,vend:x.vend,lead:x.lead,s:x.s,d:d};
+      if(x.ev in pos) lista[pos[x.ev]]=lin; else { pos[x.ev]=lista.length; lista.push(lin); n++; }
+    });
+    RK.linhas=lista;
+    if(maxT) RK.marca=new Date(maxT).toISOString();
+    RK.ok=true; RK.erro=""; RK.lidoAs=horaAgora(); RK.carregando=false;
+    if(RK.marca) cacheGravar(RK_CACHE,{marca:RK.marca,desde:desde,linhas:lista.map(function(x){ return [x.ev,x.vend,x.lead,x.s,x.d]; })});
+    return primeira || n>0;
+  }).catch(function(e){
+    RK.carregando=false; RK.ok=false; RK.erro=e.message; RK.lidoAs=horaAgora();
+    if(RK.linhas===null) RK.linhas=[];
+    if(window.console&&console.warn) console.warn("[radar] ranking: leitura falhou: "+e.message);
+    return false;
+  });
+}
+/* os toques lidos do banco + os deste aparelho que ainda estao na fila de envio */
+function rkEventos(){
+  var evs=(RK.linhas||[]).slice(), visto={};
+  evs.forEach(function(x){ visto[x.ev]=1; });
+  (FILA_H||[]).forEach(function(x){
+    if(!x||!x.ev) return;
+    var id=fsId(x.ev); if(visto[id]) return;
+    visto[id]=1;
+    evs.push({ev:id,vend:x.vend,lead:x.lead,s:x.s,d:String(x.d||"").slice(0,10)});
+  });
+  return evs;
+}
+/* mensagens e reunioes de cada vendedor ativo entre ini e fim */
+function rkContar(ini,fim){
+  var por={};
+  if(ini<RANKING_DESDE) ini=RANKING_DESDE;
+  rkEventos().forEach(function(e){
+    if(!e||!e.vend||!e.lead||!e.s||!e.d||e.d<ini||e.d>fim) return;
+    var p=por[e.vend]||(por[e.vend]={m:{},r:{}});
+    if(RK_MSG.indexOf(e.s)>=0) p.m[e.lead+"|"+e.s]=1;
+    if(e.s==="reuniao") p.r[e.lead]=1;
+  });
+  return ativos().filter(function(p){ return !p.gestor; }).map(function(p){
+    var x=por[p.id]||{m:{},r:{}};
+    return {p:p, msgs:Object.keys(x.m).length, reun:Object.keys(x.r).length};
+  });
+}
+/* ordem: o numero da lista; empate desempata pelo outro numero. So divide a
+   posicao quem empata nos dois. */
+function rkOrdenar(linhas,chave,outra){
+  var arr=linhas.map(function(x){ return {p:x.p,msgs:x.msgs,reun:x.reun}; });
+  arr.sort(function(a,b){ return (b[chave]-a[chave])||(b[outra]-a[outra])||(a.p.nome<b.p.nome?-1:1); });
+  arr.forEach(function(x,i){
+    var ant=arr[i-1];
+    x.pos=(ant&&ant[chave]===x[chave]&&ant[outra]===x[outra])?ant.pos:i+1;
+  });
+  return arr;
+}
+function rkUnid(chave,n){ return chave==="msgs"?(n===1?"mensagem":"mensagens"):(n===1?"reunião":"reuniões"); }
+/* a frase de baixo do quadro: onde eu estou e quanto falta */
+function rkFrase(arr,chave,outra){
+  var v=STATE.vend, i, me=null, idx=-1;
+  for(i=0;i<arr.length;i++) if(v&&arr[i].p.id===v.id){ me=arr[i]; idx=i; }
+  var lider=arr[0];
+  if(!me){
+    if(!lider||!lider[chave]) return [document.createTextNode("Ninguém pontuou ainda nesta semana.")];
+    return [document.createTextNode("Na frente agora: "),el("b",{text:lider.p.nome}),
+            document.createTextNode(", com "+lider[chave]+" "+rkUnid(chave,lider[chave])+".")];
+  }
+  if(!me[chave]) return [document.createTextNode(chave==="msgs"
+    ? "Você ainda não pontuou nesta semana. Cada mensagem marcada no Radar conta 1."
+    : "Você ainda não marcou reunião nesta semana. Marque REUNIÃO MARCADA assim que o horário fechar.")];
+  if(me.pos===1){
+    var outro=arr.filter(function(x){ return x!==me&&x.pos===1; })[0];
+    if(outro) return [document.createTextNode("Empate no 1º lugar com "),el("b",{text:outro.p.nome}),document.createTextNode(". Mais uma e você passa na frente.")];
+    var seg=arr[1];
+    if(!seg||!seg[chave]) return [el("b",{text:"Você lidera!"}),document.createTextNode(" Ninguém mais pontuou ainda.")];
+    var dif=me[chave]-seg[chave];
+    return [el("b",{text:"Você lidera!"}),document.createTextNode(dif>0
+      ? " "+dif+" "+rkUnid(chave,dif)+" à frente de "+seg.p.nome+"."
+      : " Mesmo número de "+seg.p.nome+", mas você ganha no desempate ("+rkUnid(outra,2)+").")];
+  }
+  var alvo=null;
+  for(i=idx-1;i>=0;i--) if(arr[i].pos<me.pos){ alvo=arr[i]; break; }
+  if(!alvo) alvo=arr[0];
+  var falta=alvo[chave]-me[chave];
+  return [document.createTextNode("Você está em "),el("b",{text:me.pos+"º"}),document.createTextNode(falta>0
+    ? ". Faltam "+falta+" "+rkUnid(chave,falta)+" pra alcançar "+alvo.p.nome+" ("+alvo.pos+"º)."
+    : ". Mesmo número de "+alvo.p.nome+" ("+alvo.pos+"º): mais uma e você passa.")];
+}
+function rkQuadro(titulo,icone,sub,arr,chave,outra,classe){
+  var v=STATE.vend, max=0;
+  arr.forEach(function(x){ if(x[chave]>max) max=x[chave]; });
+  var box=el("div",{class:"rk-board "+classe},[
+    el("div",{class:"rk-head"},[el("h2",{},[el("span",{text:icone}),document.createTextNode(titulo)]),el("p",{text:sub})])
+  ]);
+  arr.forEach(function(x){
+    var eu=!!(v&&x.p.id===v.id), val=x[chave], med=val>0&&x.pos<=3;
+    box.appendChild(el("div",{class:"rk-row"+(val>0&&x.pos===1?" top":"")+(eu?" eu":"")},[
+      /* quem esta com zero ainda nao tem posicao */
+      el("div",{class:"rk-pos"+(med?" med":""),text:!val?"–":med?MEDALHA[x.pos-1]:x.pos+"º"}),
+      el("div",{class:"rk-nome"},[
+        el("span",{class:"av",style:"background:"+corDe(x.p.id)+";width:24px;height:24px;font-size:9.5px",text:iniciais(x.p.nome)}),
+        el("span",{class:"nm",text:x.p.nome}),
+        eu?el("span",{class:"tag",text:"você"}):null]),
+      el("div",{class:"rk-val"},[document.createTextNode(String(val)),el("small",{text:rkUnid(chave,val)})]),
+      el("div",{class:"rk-barra"},[el("i",{style:"width:"+(max?Math.round(val/max*100):0)+"%"})])
+    ]));
+  });
+  if(!arr.length) box.appendChild(el("div",{class:"empty",text:"Equipe ainda não cadastrada."}));
+  box.appendChild(el("div",{class:"rk-meu"},rkFrase(arr,chave,outra)));
+  return box;
+}
+function painelRankingSemana(main){
+  if(RK.linhas===null||(!RK.carregando&&Date.now()-RK.em>60000))
+    carregarRanking(true).then(function(mudou){ if(mudou&&STATE.view==="ranking") pedirRender(); });
+  var antes=HOJE<RANKING_DESDE;
+  var ini=antes?inicioSemana(RANKING_DESDE):inicioSemana(HOJE), fim=somaDiasLocal(ini,6);
+  if(ini<RANKING_DESDE) ini=RANKING_DESDE;
+  var faltam=diasEntre(HOJE,fim);
+  main.appendChild(el("div",{class:"page-head"},[el("div",{},[
+    el("h1",{text:"Ranking da semana 🏆"}),
+    el("p",{text:antes
+      ? "Começa na quarta, "+dataBR(RANKING_DESDE)+". A primeira semana vai até domingo, "+dataBR(fim)+". Toda segunda o ranking zera e começa de novo."
+      : "Semana de "+dataBR(ini)+" a "+dataBR(fim)+" · fecha domingo às 23h59 · "+(faltam<=1?"hoje é o último dia":"faltam "+faltam+" dias, contando hoje")+". Toda segunda o ranking zera e começa de novo."})
+  ])]));
+  if(RK.ok===false) main.appendChild(el("div",{class:"alerta"},[
+    el("div",{},[el("b",{text:"Não consegui atualizar o ranking agora"}),
+      el("div",{class:"det",text:"O que você marca continua salvo. Motivo: "+RK.erro})]),
+    el("button",{class:"btn-alerta",onclick:function(){ carregarRanking(true).then(function(){ render(); }); }},[document.createTextNode("Tentar de novo")])
+  ]));
+  function item(ic,tit,txt){ return el("div",{class:"it"},[el("div",{class:"ic",text:ic}),el("div",{},[el("b",{text:tit}),el("span",{text:txt})])]); }
+  main.appendChild(el("div",{class:"rk-como"},[
+    item("💬","Mensagens enviadas","Cada 1ª mensagem, follow-up e retomada que você marca no Radar conta 1. O mesmo lead conta uma vez por etapa."),
+    item("📅","Reuniões agendadas","Cada lead que você marca como REUNIÃO MARCADA (com dia e hora na anotação) conta 1."),
+    item("🏆","Bonificação da semana","O ranking fecha domingo às 23h59 e é ele que define a bonificação. Empate: em mensagens ganha quem tem mais reuniões; em reuniões, quem tem mais mensagens."),
+    item("✅","Só conta o que está no Radar","Marque na hora, pelo botão do cartão. O que não foi marcado não entra. O gestor confere as reuniões antes de pagar.")
+  ]));
+  if(RK.linhas===null){ main.appendChild(el("div",{class:"empty",text:"Carregando o ranking…"})); return; }
+  var linhas=rkContar(ini,fim);
+  main.appendChild(el("div",{class:"rk-grid"},[
+    rkQuadro("Mais mensagens enviadas","💬","1ª mensagem + follow-ups + retomadas",rkOrdenar(linhas,"msgs","reun"),"msgs","reun","msg"),
+    rkQuadro("Mais reuniões agendadas","📅","leads marcados como REUNIÃO MARCADA",rkOrdenar(linhas,"reun","msgs"),"reun","msgs","reun")
+  ]));
+  main.appendChild(el("div",{class:"rk-pe"},[
+    el("span",{text:RK.lidoAs?("Atualizado às "+RK.lidoAs+" · atualiza sozinho a cada 3 minutos"):"Atualiza sozinho a cada 3 minutos"}),
+    el("button",{class:"btn ghost",onclick:function(){ carregarRanking(true).then(function(){ render(); }); }},[document.createTextNode("Atualizar agora")])
+  ]));
+  /* campeoes da semana passada (a partir da segunda semana) */
+  var pIni=somaDiasLocal(inicioSemana(HOJE),-7), pFim=somaDiasLocal(pIni,6);
+  if(!antes&&pFim>=RANKING_DESDE){
+    if(pIni<RANKING_DESDE) pIni=RANKING_DESDE;
+    var pl=rkContar(pIni,pFim);
+    var campeao=function(chave,outra,ic,rot){
+      var arr=rkOrdenar(pl,chave,outra), top=arr.filter(function(x){ return x.pos===1&&x[chave]>0; });
+      return el("div",{class:"c"},[el("div",{class:"eyebrow",text:ic+" "+rot}),
+        top.length?el("div",{},[el("b",{text:"🥇 "+top.map(function(x){ return x.p.nome; }).join(" e ")}),
+          el("span",{text:top[0][chave]+" "+rkUnid(chave,top[0][chave])})])
+          :el("div",{},[el("span",{style:"margin:0",text:"ninguém pontuou"})])]);
+    };
+    main.appendChild(el("div",{class:"panel"},[
+      el("h2",{text:"Campeões da semana passada · "+dataBR(pIni)+" a "+dataBR(pFim)}),
+      el("p",{class:"hint",text:"Resultado fechado no domingo às 23h59."}),
+      el("div",{class:"rk-camp"},[campeao("msgs","reun","💬","Mais mensagens"),campeao("reun","msgs","📅","Mais reuniões")])
+    ]));
+  }
+}
+/* faixa no topo do "Meus leads": a posicao da pessoa, com atalho pro ranking */
+function faixaRanking(){
+  var v=STATE.vend; if(!v||v.gestor||!RK.linhas||HOJE<RANKING_DESDE) return null;
+  var ini=inicioSemana(HOJE), fim=somaDiasLocal(ini,6), linhas=rkContar(ini,fim);
+  var m=rkOrdenar(linhas,"msgs","reun").filter(function(x){ return x.p.id===v.id; })[0];
+  var r=rkOrdenar(linhas,"reun","msgs").filter(function(x){ return x.p.id===v.id; })[0];
+  if(!m||!r) return null;
+  var txt=(!m.msgs&&!r.reun)
+    ? [el("b",{text:"🏆 Ranking da semana:"}),document.createTextNode(" cada mensagem e cada reunião que você marca aqui conta pra bonificação. Bora pontuar!")]
+    : [el("b",{text:"🏆 Ranking da semana:"}),document.createTextNode(" você está em "+m.pos+"º em mensagens ("+m.msgs+") e "+r.pos+"º em reuniões ("+r.reun+").")];
+  return el("div",{class:"rk-faixa"},[el("div",{},txt),
+    el("button",{class:"btn",onclick:function(){ STATE.view="ranking"; STATE.aberto=null; render(); window.scrollTo(0,0); }},[document.createTextNode("Ver ranking")])]);
+}
+
 function restaurarVend(){
   var id=null; try{ id = localStorage.getItem("radar_vend"); }catch(e){}
   if(!id) return;
@@ -4399,9 +4573,9 @@ function sincronizar(modo){
   if(!STATE.vend) return Promise.resolve(false);
   LEITURA.ultimaEm = Date.now();
   var hist = (STATE.vend.gestor && STATE.view==="historico") ? carregarHistorico() : Promise.resolve(false);
-  return Promise.all([carregarNuvem(modo==="cheia" ? "cheia" : ""), hist]).then(function(r){
+  return Promise.all([carregarNuvem(modo==="cheia" ? "cheia" : ""), hist, carregarRanking()]).then(function(r){
     var ok = r[0];
-    if((ok || r[1]) && !digitando()) render();
+    if((ok || r[1] || r[2]) && !digitando()) render();
     else {
       pintarSync();
       /* a leitura falhou (banco fora, cota estourada): o aviso tem de aparecer

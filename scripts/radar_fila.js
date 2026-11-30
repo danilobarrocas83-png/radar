@@ -245,7 +245,11 @@
     var out = { geradoUtc: "", linhas: [] };
     String(txt || "").replace(/\r/g, "").split("\n").forEach(function (ln, i) {
       if (!ln) return;
-      if (ln.charAt(0) === "#") { var m = /gerado_utc=(\S+)/.exec(ln); if (m) out.geradoUtc = m[1]; return; }
+      if (ln.charAt(0) === "#") {
+        var m = /gerado_utc=(\S+)/.exec(ln); if (m) out.geradoUtc = m[1];
+        var mb = /linhas_banco=(\d+)/.exec(ln); if (mb) out.linhasBanco = parseInt(mb[1], 10);
+        return;
+      }
       var p = ln.split("\t");
       if (p[0] === "lead" && p[1] === "vend") return;
       if (p.length < 3) return;
