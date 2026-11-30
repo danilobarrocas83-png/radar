@@ -1,4 +1,4 @@
-# gerado_utc=2026-11-30T07:08:27Z linhas=1263 linhas_banco=4878 leads_no_radar=3848
+# gerado_utc=2026-11-30T16:27:25Z linhas=1228 linhas_banco=4878 leads_no_radar=3821
 lead	vend	s	d	m
 061-veiculos-10015	v14	fup1	2026-11-09	sem_resposta
 085-piscinas-comercio-8958	v13	contatado	2026-10-01	contatado
@@ -12,7 +12,6 @@ lead	vend	s	d	m
 50-car-9481	v4	fup2	2026-10-15	sem_resposta
 70-gel-industria-e-comercio-8162	v2	fup1	2026-10-06	sem_resposta
 70-gel-industria-e-comercio-8162	v3	contatado	2026-09-28	contatado
-7rs-11848	v4	perdido	2026-10-28	contato_errado
 a-atacadistamatcom-11340	v4	contatado	2026-10-28	contatado
 a-atena-11458	v4	fup1	2026-10-28	sem_resposta
 a-b-e-comercial-importadora-e-exportador-10750	v11	fup1	2026-11-04	sem_resposta
@@ -80,7 +79,6 @@ alianca-comercio-e-distribuicao-8586	v9	contatado	2026-09-29	contatado
 aline-motos-10985	v11	perdido	2026-11-16	contato_errado
 aline-sobrino-joias-11510	v4	fup1	2026-10-28	sem_resposta
 all-men-11818	v14	fup1	2026-11-18	sem_resposta
-allcar-comercio-de-veiculos-10585	v14	perdido	2026-10-30	ja_tem
 aller-construcoes-11255	v14	fup1	2026-11-23	sem_resposta
 allora-distribuidora-10280	v4	fup2	2026-10-09	sem_resposta
 alpha-comercio-de-mercadorias-11876	v14	fup1	2026-11-06	sem_resposta
@@ -155,8 +153,6 @@ arthur-comercio-de-motors-7887	gestor	contatado	2026-09-28	contatado
 arthur-comercio-de-motors-7887	v4	fup2	2026-10-13	sem_resposta
 assis-mota-sociedade-de-advogados-9627	v14	fup1	2026-10-28	sem_resposta
 assis-mota-sociedade-de-advogados-9627	v9	contatado	2026-10-02	contatado
-atacadao-da-industria-10696	v14	perdido	2026-10-30	contato_errado
-atacadao-do-sapato-9130	v4	perdido	2026-10-28	contato_errado
 atacadao-mb-eletronics-11224	v14	fup1	2026-11-27	sem_resposta
 atacadista-e-varejista-em-geral-8076	v14	fup1	2026-10-27	sem_resposta
 atacadista-e-varejista-em-geral-8076	v9	contatado	2026-09-28	contatado
@@ -197,15 +193,12 @@ ayman-hage-incorporadora-imobiliaria-8169	v14	fup1	2026-11-19	sem_resposta
 azevedo-associados-8641	v14	fup1	2026-10-27	sem_resposta
 azevedo-associados-8641	v3	contatado	2026-09-29	contatado
 azoz-store-9490	v11	fup1	2026-11-04	sem_resposta
-azulim-material-de-construcao-7926	gestor	contatado	2026-09-28	contatado
-azulim-material-de-construcao-7926	v4	perdido	2026-10-29	contato_errado
 azzioly-caminhoes-8433	v14	fup1	2026-10-28	sem_resposta
 azzioly-caminhoes-8433	v4	fup1	2026-10-29	sem_resposta
 b-a-com-9402	v13	contatado	2026-10-01	contatado
 b-p-comercio-de-vestuario-e-acessorios-9052	gestor	fup1	2026-10-08	sem_resposta
 b-p-comercio-de-vestuario-e-acessorios-9052	v4	fup2	2026-10-27	sem_resposta
 b-p-comercio-de-vestuario-e-acessorios-9052	v9	contatado	2026-10-01	contatado
-b-top-master-bike-11832	v14	perdido	2026-10-30	contato_errado
 baby-gift-mundo-infantil-8364	v2	contatado	2026-09-29	contatado
 backcar-veiculos-7895	v11	fup1	2026-11-11	sem_resposta
 backcar-veiculos-7895	v14	fup1	2026-11-10	sem_resposta
@@ -222,8 +215,6 @@ bassanello-advogados-9139	v14	contatado	2026-10-05	contatado
 bastos-marcellus-advogados-8583	v5	fup1	2026-10-07	sem_resposta
 batalha-veiculos-8383	v11	perdido	2026-11-03	contato_errado
 batalha-veiculos-8383	v4	fup1	2026-10-27	sem_resposta
-batista-atacadao-7640	gestor	contatado	2026-09-28	contatado
-batista-atacadao-7640	v4	perdido	2026-10-29	contato_errado
 bbtk-10728	v11	fup1	2026-11-11	sem_resposta
 bc-empreendimentos-8617	v14	fup1	2026-10-27	sem_resposta
 bc-empreendimentos-8617	v3	contatado	2026-09-29	contatado
@@ -333,8 +324,6 @@ capelo-locacoes-8361	v4	fup2	2026-10-27	sem_resposta
 car-app-locadora-de-veiculos-e-servicos-10727	v4	fup1	2026-10-28	sem_resposta
 car-prime-7647	v4	fup1	2026-10-27	sem_resposta
 car-prime-7647	v9	contatado	2026-09-28	contatado
-car-world-9117	gestor	contatado	2026-10-07	contatado
-car-world-9117	v4	perdido	2026-10-29	contato_errado
 cardan-nordeste-8444	v13	contatado	2026-09-30	contatado
 cardan-nordeste-8444	v14	fup1	2026-10-28	sem_resposta
 cardoso-atacadista-distribuicao-7744	gestor	contatado	2026-09-28	contatado
@@ -397,7 +386,6 @@ coimi-empreendimentos-imobiliarios-8167	v9	contatado	2026-09-28	contatado
 collares-automoveis-10411	v4	fup2	2026-10-21	sem_resposta
 colorshoes-comercio-de-calcados-e-acesso-10328	v4	fup2	2026-10-09	sem_resposta
 comercial-almeida-11702	v14	perdido	2026-11-11	ja_tem
-comercial-mota-8820	v4	perdido	2026-10-28	contato_errado
 comercial-proteger-11110	v14	fup1	2026-11-03	sem_resposta
 comercial-quatis-de-produtos-alimenticio-10216	v4	fup2	2026-10-19	sem_resposta
 conad-8800	v11	fup2	2026-10-23	sem_resposta
@@ -409,8 +397,6 @@ conexao-mineira-sport-11714	v14	fup1	2026-11-13	sem_resposta
 confeccoes-ribeiro-e-ferraz-10526	v14	perdido	2026-11-23	sem_interesse
 conquiscar-seminovos-e-blindados-10945	v14	fup1	2026-11-03	sem_resposta
 constantina-auto-pecas-11840	v4	fup1	2026-10-28	sem_resposta
-construa-construcoes-8197	v13	contatado	2026-09-30	contatado
-construa-construcoes-8197	v14	perdido	2026-10-28	contato_errado
 constrular-imoveis-11273	v14	fup1	2026-11-18	sem_resposta
 construmax-8635	v11	fup1	2026-11-03	sem_resposta
 construmax-8635	v14	fup1	2026-10-27	sem_resposta
@@ -461,7 +447,6 @@ delcol-confeccoes-de-calcados-10936	v4	fup1	2026-10-28	sem_resposta
 dellux-moveis-10324	v4	fup2	2026-10-15	sem_resposta
 dentistas-de-gente-pequena-8019	v14	fup1	2026-10-27	sem_resposta
 dentistas-de-gente-pequena-8019	v3	contatado	2026-09-28	contatado
-deposito-paraense-11550	v14	perdido	2026-10-30	contato_errado
 destak-veiculos-10725	v14	fup1	2026-11-03	sem_resposta
 destilaria-bauru-catanduva-8040	v14	fup1	2026-11-17	sem_resposta
 df-comercial-10430	v14	fup1	2026-11-09	sem_resposta
@@ -474,7 +459,6 @@ distribuidora-almeida-10774	v4	fup2	2026-10-21	sem_resposta
 distribuidora-belo-monte-11216	v14	contatado	2026-11-28	contatado
 distribuidora-de-pecas-novo-mundo-10194	v11	fup1	2026-11-16	sem_resposta
 distribuidora-de-pecas-novo-mundo-10194	v4	contatado	2026-10-28	contatado
-distribuidora-kollinas-10560	v14	perdido	2026-10-30	contato_errado
 distribuidora-origem-10420	v14	fup1	2026-11-03	sem_resposta
 distrine-9928	v14	perdido	2026-11-25	contato_errado
 diversos-veiculos-9549	v14	fup1	2026-11-12	sem_resposta
@@ -485,8 +469,6 @@ dl-car-multimarcas-bh-7681	v3	contatado	2026-09-28	contatado
 dl-car-multimarcas-bh-7681	v4	fup1	2026-10-29	sem_resposta
 dlc-batista-e-8341	v14	fup1	2026-10-27	sem_resposta
 dlc-batista-e-8341	v3	contatado	2026-09-29	contatado
-dm-locacoes-de-veiculos-8505	v14	fup1	2026-10-28	sem_resposta
-dm-locacoes-de-veiculos-8505	v4	perdido	2026-10-29	sem_interesse
 dna-do-corpo-7985	v11	fup1	2026-10-23	sem_resposta
 dna-do-corpo-7985	v2	fup1	2026-10-07	sem_resposta
 dna-do-corpo-7985	v9	contatado	2026-09-28	contatado
@@ -658,7 +640,6 @@ hrm-11038	v4	fup1	2026-10-28	sem_resposta
 huber-mondini-7748	v5	fup1	2026-10-07	sem_resposta
 iboti-oliveira-barcelos-junior-e-advogad-11137	v4	fup1	2026-10-28	sem_resposta
 idali-carretas-e-implementos-rodoviarios-9965	v14	fup1	2026-10-28	sem_resposta
-idea-jogos-pedagogicos-8824	v4	perdido	2026-10-28	ja_tem
 ideal-comercial-solution-services-11566	v4	fup1	2026-10-28	sem_resposta
 ideal-motors-9019	v14	perdido	2026-11-27	ja_tem
 igk-comercio-e-locacao-10433	v4	fup2	2026-10-26	sem_resposta
@@ -731,7 +712,6 @@ junior-automoveis-9081	v4	fup1	2026-10-29	sem_resposta
 jussotica-10550	v14	fup1	2026-11-18	sem_resposta
 jwm-empreendimentos-e-locacoes-7759	v14	fup1	2026-10-27	sem_resposta
 jwm-empreendimentos-e-locacoes-7759	v3	contatado	2026-09-28	contatado
-kaik-multimarcas-7847	v4	perdido	2026-10-28	contato_errado
 kallicar-multimarcas-8889	v11	fup1	2026-10-23	sem_resposta
 kamylla-modas-9006	v11	fup1	2026-11-16	sem_resposta
 kamylla-modas-9006	v13	contatado	2026-10-06	contatado
@@ -922,7 +902,6 @@ mmcafe-9412	v14	fup1	2026-11-23	sem_resposta
 modas-e-criacoes-duvivier-11904	v14	fup1	2026-11-23	sem_resposta
 modelo-engenharia-11359	v14	perdido	2026-11-20	contato_errado
 moments-joias-11700	v14	contatado	2026-11-28	contatado
-monnopolio-8126	v4	perdido	2026-10-29	nao_decisor
 monteiro-comercio-de-produtos-7656	v4	fup1	2026-10-05	sem_resposta
 moschitta-mendes-advogados-8593	v4	fup1	2026-10-28	sem_resposta
 mota-medauar-advogados-associados-11167	v14	fup1	2026-11-23	sem_resposta
@@ -1080,14 +1059,10 @@ r-sizak-de-melo-bezerra-9250	v4	contatado	2026-10-28	contatado
 r-v-birigui-comercio-ltda-9294	v13	contatado	2026-10-06	contatado
 raabe-calcados-10978	v14	contatado	2026-11-28	contatado
 radiadores-bahia-11764	v4	fup1	2026-10-28	sem_resposta
-rafa-comercio-de-seminovos-campinas-9093	gestor	contatado	2026-10-07	contatado
-rafa-comercio-de-seminovos-campinas-9093	v4	perdido	2026-10-29	contato_errado
 rafa-motors-8323	v11	fup1	2026-11-03	sem_resposta
 rafa-motors-8323	v14	fup1	2026-10-27	sem_resposta
 raio-de-sol-artigos-de-praia-e-variedade-11388	v14	contatado	2026-11-28	contatado
 rawatha-locacao-de-veiculos-10569	v14	contatado	2026-11-28	contatado
-rayla-carneiro-9153	gestor	contatado	2026-10-07	contatado
-rayla-carneiro-9153	v4	perdido	2026-10-29	sem_interesse
 razevel-veiculos-10939	v4	fup1	2026-10-28	sem_resposta
 rb-moto-bike-11432	v14	perdido	2026-11-29	contato_errado
 rcar-multimarcas-veiculos-8989	v4	fup1	2026-10-29	sem_resposta
@@ -1099,7 +1074,6 @@ real-otica-7816	v9	contatado	2026-09-28	contatado
 real-universo-7836	v4	fup2	2026-10-13	sem_resposta
 real-utilidades-11118	v14	contatado	2026-11-29	contatado
 red-blue-clothes-10310	v4	contatado	2026-10-28	contatado
-refal-calcados-10444	v4	perdido	2026-10-28	sem_interesse
 reis-brissow-9122	v4	fup1	2026-10-28	sem_resposta
 renascer-ceramica-e-transportadora-11378	v14	contatado	2026-11-29	contatado
 renato-pinho-motors-9809	v14	fup1	2026-11-23	sem_resposta
@@ -1116,7 +1090,6 @@ rf-motors-8407	v4	fup1	2026-10-27	sem_resposta
 ribeiro-veiculos-e-negocios-9907	v14	fup1	2026-10-29	sem_resposta
 ricco-motors-10447	v14	contatado	2026-11-29	contatado
 rj-distribuidora-7648	v11	fup2	2026-10-20	sem_resposta
-rn-multisservicos-8437	v4	perdido	2026-10-28	sem_interesse
 rocha-dias-sociedade-de-advogados-8607	v4	contatado	2026-10-28	contatado
 rocha-material-de-construcao-11778	v14	contatado	2026-11-29	contatado
 rocker-jeans-10644	v14	contatado	2026-11-29	contatado
@@ -1144,8 +1117,6 @@ s-s-shin-9378	v13	contatado	2026-10-06	contatado
 s-w-distribuidora-e-transportadora-sousa-10304	v14	fup1	2026-11-05	sem_resposta
 s-w-distribuidora-e-transportadora-sousa-10304	v4	contatado	2026-10-05	contatado
 s4-tecidos-8486	v4	fup1	2026-10-05	sem_resposta
-sac-auto-8459	gestor	contatado	2026-10-07	contatado
-sac-auto-8459	v4	perdido	2026-10-29	contato_errado
 sadraque-locacao-7779	v4	contatado	2026-10-28	contatado
 saj-rastreamento-e-locadora-8327	gestor	contatado	2026-10-07	contatado
 saj-rastreamento-e-locadora-8327	v4	fup1	2026-10-29	sem_resposta
@@ -1175,14 +1146,12 @@ shopping-maritimo-9092	v14	fup1	2026-11-13	sem_resposta
 shu-limpeza-10112	v14	fup1	2026-11-12	sem_resposta
 shu-limpeza-10112	v4	contatado	2026-10-05	contatado
 silverio-veiculos-10521	v4	fup1	2026-10-28	sem_resposta
-silvia-rodrigues-estetica-avancada-7941	v14	perdido	2026-10-29	ja_tem
 sino-trade-comercio-de-confeccoes-import-9074	v11	fup1	2026-11-03	sem_resposta
 skala-tecidos-9992	v4	fup2	2026-10-13	sem_resposta
 sobini-imports-9398	v11	perdido	2026-11-03	contato_errado
 sofarsolar-brasil-8934	v13	contatado	2026-10-06	contatado
 solange-gomes-costa-9912	v11	perdido	2026-11-04	contato_errado
 solution-fitness-10752	v4	fup1	2026-10-28	sem_resposta
-solvang-11632	v4	perdido	2026-10-28	sem_interesse
 sonatha-textil-8394	v4	fup2	2026-10-19	sem_resposta
 soraia-camargo-8580	v2	contatado	2026-09-29	contatado
 sorria-odonto-8083	v11	fup2	2026-10-20	sem_resposta
@@ -1196,7 +1165,6 @@ stern-comercio-de-veiculos-8335	v11	fup1	2026-11-03	sem_resposta
 stern-comercio-de-veiculos-8335	v14	fup1	2026-10-27	sem_resposta
 stock-car-10306	v4	fup1	2026-10-28	sem_resposta
 structure-works-tecnologia-8352	v2	fup1	2026-10-05	sem_resposta
-studio-valeria-rendeiro-8003	v4	perdido	2026-10-28	contato_errado
 suju-li-roupas-em-geral-8578	v4	fup2	2026-10-13	sem_resposta
 super-ind-e-com-de-confeccoes-9958	v4	fup2	2026-10-19	sem_resposta
 suplementos-apt-7716	v11	fup1	2026-11-16	sem_resposta
@@ -1221,7 +1189,6 @@ un-auto-comercio-de-veiculos-9525	v4	fup2	2026-10-13	sem_resposta
 unicck-department-store-7940	v11	contatado	2026-11-16	contatado
 uniderma-7927	v14	fup1	2026-10-29	sem_resposta
 unifort-9632	v14	fup1	2026-10-29	sem_resposta
-universal-distribuidora-9530	v4	perdido	2026-10-28	contato_errado
 up-com-importadora-10100	v4	fup2	2026-10-13	sem_resposta
 up-prime-veiculos-8447	gestor	contatado	2026-10-07	contatado
 up-prime-veiculos-8447	v4	fup1	2026-10-29	sem_resposta
@@ -1244,7 +1211,6 @@ vida-nova-produtos-naturais-9436	v11	fup1	2026-11-03	sem_resposta
 viking-9248	v4	contatado	2026-10-28	contatado
 vila-frio-assistencia-tecnica-autorizada-8356	v11	fup1	2026-11-11	sem_resposta
 vinha-distribuidora-9154	v2	contatado	2026-10-01	contatado
-visao-comercio-de-eletronicos-importacao-7924	v4	perdido	2026-10-28	contato_errado
 vitrine-veiculos-9487	v4	contatado	2026-10-28	contatado
 vivati-odontologia-8015	v14	fup1	2026-11-12	sem_resposta
 vivati-odontologia-8015	v9	contatado	2026-09-28	contatado
@@ -1259,7 +1225,6 @@ wse-comercio-8640	v2	fup1	2026-10-05	sem_resposta
 x-trade-importadora-e-comercio-8220	v11	fup2	2026-10-20	sem_resposta
 x-z-oulusha-9584	v14	fup1	2026-10-29	sem_resposta
 x-zero-tecnologia-7636	v14	fup1	2026-11-09	sem_resposta
-xomano-aluga-8473	v4	perdido	2026-10-28	sem_interesse
 ylyz-comercio-de-confeccoes-8796	v2	fup1	2026-10-05	sem_resposta
 zeiss-vision-center-8008	v5	fup1	2026-10-06	sem_resposta
 zero1-adventure-10160	v4	fup2	2026-10-19	sem_resposta
