@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Novant Prospect</title>
+<style>
+:root{--bg:#EDEDEA;--ink:#0b0b0c;--mut:#646464;--line:#E3E3DF;--soft:#F4F4F2;--or:#E85002;--card:#fff;--r:28px;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.np-app{display:flex;gap:20px;padding:20px;min-height:100vh;align-items:flex-start}
+.np-side{flex:0 0 232px;position:sticky;top:20px;height:calc(100vh - 40px);background:#050505;color:rgba(249,249,249,.72);border-radius:32px;padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.np-side .cap{font-size:11px;letter-spacing:.14em;padding:6px 14px 12px}
+.np-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 14px;border-radius:16px;font-size:14px;border:0;background:transparent;color:inherit;text-align:left;width:100%;transition:background .2s,color .2s}
+.np-nav:hover{background:rgba(255,255,255,.12);color:#fff}
+.np-nav.on{background:#F9F9F9;color:#050505;font-weight:600}
+.np-nav .b{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14)}
+.np-nav.on .b{background:#050505;color:#F9F9F9}
+.np-nav .b.hot{background:var(--or);color:#050505;font-weight:600}
+.np-side .grow{flex:1 1 auto}
+.np-brand{padding:16px 14px 4px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:6px}
+.np-brand img{height:16px;width:auto;align-self:flex-start}
+.np-brand span{font-size:10px;letter-spacing:.32em;color:rgba(249,249,249,.6)}
+.np-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:20px;padding-bottom:30px}
+.np-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:6px 6px 0}
+.np-head .sub{font-size:13px;color:var(--mut)}
+.np-head h1{font-size:36px;letter-spacing:-.035em;font-weight:600;line-height:1.1}
+.np-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.np-chip{font-size:13px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(0,0,0,.06)}
+.np-chip[data-s=pendente],.np-chip[data-s=offline]{background:#FBE3D6;color:#5a1f00}
+.np-av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#F9F9F9;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:0 0 auto}
+.np-av.s{width:32px;height:32px;font-size:11px}
+.np-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.np-grid.w{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.np-card{background:var(--card);border-radius:var(--r);padding:24px;min-width:0;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.np-card.h:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(0,0,0,.12)}
+.np-card.dark{background:#050505;color:#F9F9F9;position:relative;overflow:hidden}
+.np-card.dark .mut{color:rgba(249,249,249,.65)}
+.np-card.glass{background:rgba(255,255,255,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9)}
+.np-card.or{background:var(--or);color:#050505}
+.np-card.warn{background:#FBE3D6;color:#5a1f00}
+.np-card.span2{grid-column:span 2}
+.np-glow{position:absolute;right:-110px;bottom:-140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(232,80,2,.55),rgba(5,5,5,0) 68%);pointer-events:none}
+.mut{color:var(--mut)}
+.sm{font-size:12px}
+.lbl{font-size:13px;opacity:.75}
+.cap2{font-size:11px;letter-spacing:.14em;opacity:.65}
+.big{font-size:42px;font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.mid{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+h2.t{font-size:19px;letter-spacing:-.02em;font-weight:600}
+.row{display:flex;align-items:center;gap:12px}
+.row.sb{justify-content:space-between}
+.row.wrap{flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 12px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pill.k{background:var(--ink);color:#F9F9F9}
+.pill.o{background:var(--or);color:#050505;font-weight:600}
+.pill.w{background:#FBE3D6;color:#5a1f00}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#F9F9F9;font-size:15px;font-weight:600;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:scale(1.02);background:var(--or);color:#050505}
+.btn.inv{background:#F9F9F9;color:#050505}
+.btn.gh{background:transparent;color:inherit;border:1px solid rgba(0,0,0,.16);font-weight:500}
+.dark .btn.gh{border-color:rgba(255,255,255,.28)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:13px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.opt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #D8D8D4;background:#fff;font-size:13px;transition:background .2s,color .2s,border-color .2s}
+.opt:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.on{background:var(--or);border-color:var(--or);color:#050505;font-weight:600}
+.dark .opt{background:transparent;color:#F9F9F9;border-color:rgba(255,255,255,.25)}
+.seg{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.06);flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;font-size:13px}
+.seg button.on{background:var(--ink);color:#F9F9F9;font-weight:600}
+.msg{background:#050505;color:#F9F9F9;border-radius:22px;padding:18px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.np-card.dark .msg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #F0F0EE;min-width:0}
+.li:first-child{border-top:0}
+.li .tx{flex:1 1 auto;min-width:0}
+.li .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li button.nm{border:0;background:transparent;padding:0;text-align:left;max-width:100%}
+.li button.nm:hover{color:var(--or)}
+.bar{height:12px;border-radius:999px;background:#F0F0EE;position:relative;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--ink);transform-origin:left;animation:npw .8s cubic-bezier(.2,.8,.2,1) both}
+.bar>i.o{background:var(--or)}
+.bar>i.g{background:#b9b9b4}
+@keyframes npw{from{transform:scaleX(0)}}
+@keyframes npu{from{transform:scaleY(0)}}
+@keyframes npin{from{opacity:0;transform:translateY(10px)}}
+.np-main>*{animation:npin .45s cubic-bezier(.2,.8,.2,1) both}
+.chart{display:grid;gap:8px;align-items:end;height:220px}
+.chart .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:11px}
+.chart .c i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:rgba(249,249,249,.55);transform-origin:bottom;animation:npu .8s cubic-bezier(.2,.8,.2,1) both;transition:filter .2s}
+.chart .c i:hover{filter:brightness(1.3)}
+.chart .c i.o{background:var(--or)}
+.heat{display:grid;grid-template-columns:34px repeat(12,minmax(0,1fr));gap:5px;align-items:center;font-size:11px;color:var(--mut)}
+.heat b{height:28px;border-radius:8px;background:rgba(0,0,0,.05);transition:transform .15s}
+.heat b:hover{transform:scale(1.18)}
+.kan{overflow-x:auto;padding-bottom:8px}
+.kan>div{display:grid;grid-template-columns:repeat(6,minmax(232px,1fr));gap:14px;min-width:1460px;align-items:start}
+.col{border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9)}
+.col.dk{background:#050505;color:#F9F9F9;border-color:#050505}
+.kc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:#fff;color:var(--ink);border:0;text-align:left;width:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.kc:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.tb th{text-align:left;font-size:12px;color:var(--mut);font-weight:500;padding:10px 12px}
+.tb td{padding:12px;border-top:1px solid #F0F0EE}
+.tb tr:hover td{background:var(--soft)}
+.scroll{overflow-x:auto}
+.np-confirm{position:sticky;top:12px;z-index:30;background:#050505;color:#F9F9F9;border-radius:24px;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.np-confirm .q{flex:1 1 220px;min-width:0;font-size:16px;font-weight:600}
+.np-drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgba(5,5,5,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.np-sheet>*{flex:0 0 auto}
+.np-sheet{width:min(620px,100%);height:100%;overflow-y:auto;background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:16px;animation:npsl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes npsl{from{transform:translateX(40px);opacity:0}}
+.fld{height:48px;border-radius:14px;border:1px solid #D8D8D4;background:#fff;padding:0 14px;width:100%}
+textarea.fld{height:auto;min-height:84px;padding:12px 14px;resize:vertical}
+.dark .fld{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#F9F9F9}
+.np-gate{min-height:100vh;display:flex;flex-wrap:wrap}
+.np-gl{flex:1 1 520px;min-width:0;background:#050505;color:#F9F9F9;padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;position:relative;overflow:hidden;border-radius:0 44px 44px 0}
+.np-gl .orb{position:absolute;width:600px;height:600px;border-radius:50%;right:-180px;top:-170px;background:radial-gradient(circle at 35% 35%,#F16001 0%,#C10801 38%,rgba(5,5,5,0) 70%);filter:blur(10px);animation:nporb 14s ease-in-out infinite}
+@keyframes nporb{50%{transform:translate(40px,-30px) scale(1.12)}}
+.np-gl h1{font-size:54px;line-height:1.02;letter-spacing:-.035em;font-weight:600;max-width:520px}
+.np-gr{flex:1 1 440px;min-width:0;padding:44px;display:flex;align-items:center;justify-content:center}
+.np-people{display:flex;flex-direction:column;gap:8px}
+.np-person{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:20px;border:1px solid transparent;background:#fff;text-align:left;width:100%;transition:transform .25s,border-color .25s,box-shadow .25s}
+.np-person:hover{transform:translateX(4px);border-color:var(--or);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#050505;color:#F9F9F9;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.np-load{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--mut)}
+.np-ring{width:38px;height:38px;border-radius:50%;border:4px solid var(--ink);border-top-color:transparent;animation:npsp 1s linear infinite}
+@keyframes npsp{to{transform:rotate(360deg)}}
+@media (max-width:880px){
+ .np-app{flex-direction:column;padding:12px 12px 92px;gap:14px}
+ .np-side{position:fixed;left:10px;right:10px;bottom:10px;top:auto;height:auto;flex:none;flex-direction:row;border-radius:24px;padding:8px;gap:4px;overflow-x:auto;z-index:40}
+ .np-side .cap,.np-side .grow,.np-brand{display:none}
+ .np-nav{width:auto;white-space:nowrap;min-height:44px}
+ .np-card.span2{grid-column:auto}
+ .np-head h1{font-size:28px}
+ .np-gl{border-radius:0 0 32px 32px;padding:28px}.np-gl h1{font-size:36px}.np-gr{padding:24px}
+ .big{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"><div class="np-load"><div class="np-ring"></div><div>Carregando o Novant Prospect</div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="np-ui">
+/* ============================================================
+   Novant Prospect: camada de telas.
+   As regras (fila, cadência, textos, gravação no banco) vêm do
+   radar.html, carregado antes deste bloco. Aqui só há telas.
+   ============================================================ */
+var NP = { view:null, aberto:null, per:"tudo", fvend:"", ret:null, libera:0, pin:null, tr:null, rk:"semana", busca:"" };
+var NP_LOGO = "assets/novant-white.png";
+
+/* Resultado histórico da operação até 30/11/2026 (base antiga, que não está
+   mais no arquivo de leads). Serve de ponto de partida para a nota do lead;
+   o que o time marcar daqui para frente é somado por cima. [contatos, respostas] */
+var NP_BASE = { ate:"30/11/2026", media:0.0905,
+ sub:{"Automotivo":[853,72],"Imobiliário":[305,18],"Estética":[286,14],"Advocacia":[207,12],"Odontologia/Implante":[182,11],"Cirurgia Plástica":[106,13],"Harmonização Facial":[100,4],"Odontologia":[99,5],"Móveis Planejados":[91,5],"Atacado/Moda":[88,9],"Atacado/Alimentos e Bebidas":[87,6],"Varejo/Moda":[87,9],"Varejo/Joalheria":[83,8],"Atacado/Cosméticos":[82,8],"Atacado/Confecção":[81,10],"Atacado/Utilidades":[81,8],"Varejo/Material de Construção":[79,8],"Varejo/Calçados":[79,12],"Varejo/Autopeças":[78,9],"Educação":[78,3],"Varejo/Ótica":[77,16],"Varejo/Casa e Decoração":[75,5],"Emagrecimento":[75,12],"Atacado/Uniformes":[75,11],"Varejo/Eletrônicos":[74,5],"Varejo/Cosméticos":[72,9],"Varejo/Tecidos":[71,6],"Atacado/Autopeças":[69,4],"Consórcio/Crédito":[68,1],"Varejo/Esporte e Lazer":[66,9],"Atacado/Tecidos":[65,13],"Atacado/Material de Construção":[64,7],"Varejo/Suplementos":[63,12],"Atacado/Calçados":[59,4],"Atacado/Eletrônicos":[59,6],"Atacado/Semijoias":[58,4],"Oftalmologia":[49,3],"Transplante Capilar":[49,4],"Saúde":[46,8],"Odontologia Estética":[44,5]},
+ top:{"Varejo":[904,108],"Atacado":[868,90],"Automotivo":[853,72],"Imobiliário":[305,18],"Odontologia":[287,16],"Estética":[286,14],"Advocacia":[207,12],"Cirurgia Plástica":[106,13],"Harmonização Facial":[100,4],"Móveis Planejados":[91,5],"Educação":[78,3],"Consórcio":[77,2],"Emagrecimento":[77,12],"Oftalmologia":[50,3]},
+ uf:{"SP":[626,54],"SC":[221,27],"MG":[209,24],"PR":[186,19],"RS":[185,15],"PA":[154,6],"AM":[150,7],"RJ":[136,16],"BA":[132,13],"GO":[122,9],"PE":[113,9],"MT":[113,8]},
+ cap:[["Até R$ 20 mil",55,7],["R$ 20 a 50 mil",82,13],["R$ 50 a 100 mil",635,72],["R$ 100 a 200 mil",632,56],["R$ 200 a 500 mil",361,34],["Acima de R$ 500 mil",187,14]],
+ fonte:[["Cadastro de CNPJ",2933,269,4,333],["Biblioteca de Anúncios",1718,143,17,376]]
+};
+var NP_RESP_M = {conversando:1,pensar:1,sumiu:1,preco:1,sem_verba:1,ja_tem:1,momento:1,sem_interesse:1,desconfia:1,faz_interno:1,pediu_site:1,pediu_proposta:1,so_social:1,so_trafego:1,pediu_parar:1,reuniao:1,fechou:1};
+var NP_FORA = {zz_teste:1, v99:1};
+var NP_ETAPAS = [
+ {id:"contato", nome:"Primeiro contato", sub:"Mensagem enviada, aguardando resposta", st:["contatado"]},
+ {id:"fup", nome:"Follow-up", sub:"Não respondeu e já recebeu o follow-up", st:["fup1","fup2","fup3","fup4"]},
+ {id:"conversa", nome:"Em conversa", sub:"Respondeu e a conversa está aberta", st:["conversa","ret1","ret2"]},
+ {id:"reuniao", nome:"Reunião", sub:"Reunião marcada", st:["reuniao"]},
+ {id:"dono", nome:"Com Ícaro ou Danilo", sub:"Transferido para negociar e fechar", st:["proposta"]},
+ {id:"fechado", nome:"Fechado", sub:"Contrato assinado", st:["fechado"]}
+];
+var NP_MOTIVOS_TR = ["Pronto para marcar reunião","Pediu proposta","Negociação de preço","Dúvida técnica","Quer falar com o dono"];
+
+/* ---------- utilidades ---------- */
+function npPct(x, casas){ return (x*100).toFixed(casas===undefined?1:casas).replace(".",",")+"%"; }
+function npNum(n){ return Number(n||0).toLocaleString("pt-BR"); }
+function npTxt(t){ return document.createTextNode(String(t)); }
+function npTry(fn, alt){ try{ return fn(); }catch(e){ return alt; } }
+function npVar(nome){ return npTry(function(){ return (0,eval)(nome); }, ""); }
+function npPrimeiro(n){ return String(n||"").trim().split(/\s+/)[0]||""; }
+function npGestores(){ return STATE.equipe.filter(function(p){ return p.gestor; }); }
+function npRespondeu(r){ return !!r && (RESPONDEU.indexOf(r.s)>=0 || !!NP_RESP_M[r.m]); }
+function npReg(l){ return regDe(l.vend, l.id); }
+function npDono(l){ return donoDoLead(l); }
+function npLead(id){ var a=todosLeads(), i; for(i=0;i<a.length;i++) if(a[i].id===id) return a[i]; return null; }
+function npHojeBR(){
+  var d=new Date(HOJE+"T12:00:00"), dias=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],
+      meses=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  return dias[d.getDay()]+", "+d.getDate()+" de "+meses[d.getMonth()];
+}
+function npSaudacao(){ var h=new Date().getHours(); return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"; }
+function npCopiar(t){ npTry(function(){ copiar(t); toast("Texto copiado"); }, null); }
+
+/* ---------- nota do lead: chance de resposta pelo nicho ---------- */
+var NP_VIVO = null;
+function npVivo(){
+  if(NP_VIVO) return NP_VIVO;
+  var sub={}, top={};
+  todosLeads().forEach(function(l){
+    var r=npReg(l); if(!r||!r.s||r.s==="novo") return;
+    var k=String(l.nicho||""), t=k.split("/")[0], ok=npRespondeu(r)?1:0;
+    (sub[k]=sub[k]||[0,0])[0]++; sub[k][1]+=ok;
+    (top[t]=top[t]||[0,0])[0]++; top[t][1]+=ok;
+  });
+  return NP_VIVO={sub:sub, top:top};
+}
+function npSoma(a,b){ a=a||[0,0]; b=b||[0,0]; return [a[0]+b[0], a[1]+b[1]]; }
+/* taxa suavizada: nicho com pouca amostra puxa para a média geral */
+function npTaxa(nicho){
+  var k=String(nicho||""), t=k.split("/")[0], v=npVivo();
+  var s=npSoma(NP_BASE.sub[k], v.sub[k]);
+  if(s[0]<25) s=npSoma(NP_BASE.top[t], v.top[t]);
+  return (s[1]+NP_BASE.media*30)/(s[0]+30);
+}
+function npAmostra(nicho){
+  var k=String(nicho||""), t=k.split("/")[0], v=npVivo();
+  var s=npSoma(NP_BASE.sub[k], v.sub[k]);
+  if(s[0]<25) s=npSoma(NP_BASE.top[t], v.top[t]);
+  return s;
+}
+function npFaixa(tx){ return tx>=0.12?"Alta":tx>=0.075?"Média":"Baixa"; }
+
+/* ---------- dados do dia de quem está logado ---------- */
+function npItens(vid){
+  var out=[];
+  todosLeads().forEach(function(l){ if(l.vend!==vid) return; var it=itemFollowup(l); if(it) out.push(it); });
+  return out;
+}
+function npPendentes(vid){
+  return npItens(vid).filter(function(it){ return !it.feito&&it.venc&&diasDesde(it.venc)>=0&&fupHoje(it.dono,it.l.id); })
+    .sort(function(a,b){ return a.venc<b.venc?-1:a.venc>b.venc?1:(a.l.id<b.l.id?-1:1); });
+}
+function npParadas(vid, dias){
+  var out=[];
+  todosLeads().forEach(function(l){
+    if(vid && l.vend!==vid) return;
+    var r=npReg(l); if(!r||!r.d) return;
+    if(["conversa","ret1","ret2"].indexOf(r.s)<0) return;
+    var d=diasDesde(r.d); if(d>=dias) out.push({l:l, r:r, d:d});
+  });
+  return out.sort(function(a,b){ return b.d-a.d; });
+}
+function npNovosHoje(vid){
+  var d=loteDoDia(vid);
+  return d.hoje.slice().sort(function(a,b){ return npTaxa(b.nicho)-npTaxa(a.nicho); });
+}
+/* o próximo item para trabalhar: follow-up vencido primeiro, depois lead novo */
+function npProximo(vid){
+  var p=npPendentes(vid).filter(function(it){ return it.l.wa && it.p && (it.tipo==="fria"||it.tipo==="quente"); });
+  if(p.length) return {tipo:"fup", l:p[0].l, it:p[0], resto:p.length};
+  var n=npNovosHoje(vid).filter(function(l){ return !!l.wa; });
+  if(n.length) return {tipo:"novo", l:n[0], resto:n.length};
+  return null;
+}
+function npTextoDe(x){
+  if(x.tipo==="fup") return textoDoFup(x.l, x.it.dono);
+  return msgWhats(x.l, nomeVend(x.l.vend), ehDanilo(x.l.vend));
+}
+
+/* ---------- voltar do WhatsApp: "enviou?" ---------- */
+function npAbriuWhats(leadId, tipo){
+  NP.ret={lead:leadId, tipo:tipo, em:Date.now()};
+  setTimeout(render, 400);
+}
+function npConfirmar(resp){
+  var x=NP.ret; NP.ret=null; if(!x){ render(); return; }
+  var l=npLead(x.lead); if(!l){ render(); return; }
+  var dono=l.vend, reg=regDe(dono,l.id)||{};
+  if(resp==="sim"){
+    if(x.tipo==="novo"){ salvarReg(l.id,{s:"contatado",m:"contatado",d:HOJE},dono,true); NP.libera=Date.now()+(npTry(function(){return SEQ_INTERVALO;},30)*1000); toast("Registrado: primeira mensagem enviada"); }
+    else { var pc=passoCadencia(reg); if(pc){ salvarReg(l.id,{s:pc.para,m:"sem_resposta",d:HOJE},dono,true); toast("Registrado: "+rotuloPasso(pc)); } }
+  } else if(resp==="invalido"){
+    salvarReg(l.id,{s:"perdido",m:"contato_errado",d:HOJE},dono,true); toast("Registrado: contato inválido");
+  }
+  NP_VIVO=null; render();
+}
+function npBarraConfirmar(){
+  if(!NP.ret) return null;
+  var l=npLead(NP.ret.lead); if(!l) return null;
+  return el("div",{class:"np-confirm",role:"alertdialog","aria-label":"Confirmar envio"},[
+    el("div",{class:"q",text:"Você enviou a mensagem para "+l.empresa+"?"}),
+    el("button",{class:"btn inv sm",onclick:function(){ npConfirmar("sim"); },text:"Enviei"}),
+    el("button",{class:"btn gh sm",onclick:function(){ npConfirmar("invalido"); },text:"Número inválido"}),
+    el("button",{class:"btn gh sm",onclick:function(){ npConfirmar("nao"); },text:"Não enviei"})
+  ]);
+}
+
+/* ---------- transferência para os donos (fica na anotação do lead) ---------- */
+function npTransf(reg){
+  var m=/\[Transferido para ([^\]·]+?) em (\d{2}\.\d{2}) por ([^\]·]+?) · ([^\]]+)\]\s*([^\n]*)/.exec(String((reg&&reg.o)||""));
+  return m?{para:m[1].trim(), data:m[2], por:m[3].trim(), motivo:m[4].trim(), recado:m[5].trim()}:null;
+}
+function npTransferir(l, para, motivo, recado){
+  var dono=l.vend, reg=regDe(dono,l.id)||{}, v=STATE.vend;
+  var linha="[Transferido para "+para+" em "+dataBR(HOJE).replace("/",".")+" por "+npPrimeiro(v.nome)+" · "+motivo+"] "+String(recado||"").replace(/\n/g," ").trim();
+  var o=(linha+"\n"+String(reg.o||"")).trim();
+  salvarReg(l.id,{s:"proposta",d:HOJE,o:o},dono,true);
+  NP.tr={lead:l.id, para:para};
+  toast("Transferido para "+para);
+  render();
+}
+function npTransferidos(){
+  var out=[];
+  todosLeads().forEach(function(l){
+    var r=npReg(l); if(!r||r.s!=="proposta") return;
+    out.push({l:l, r:r, t:npTransf(r), d:diasDesde(r.d)});
+  });
+  return out.sort(function(a,b){ return b.d-a.d; });
+}
+function npTextoPassagem(para){ return "Perfeito! Vou te passar para o "+para+", sócio da Novant. Ele te chama ainda hoje por outro número para alinhar o melhor horário com você."; }
+function npTextoDono(l, vend){ return "Olá, tudo bem? Aqui é o "+npPrimeiro(STATE.vend.nome)+", sócio da Novant. O "+npPrimeiro(vend)+" me passou seu contato para alinharmos a nossa conversa. Qual horário fica melhor para você?"; }
+
+/* ---------- respostas sugeridas por situação ---------- */
+var NP_SUG = {ja_tem:"TXT_JA_TEM", faz_interno:"TXT_FAZ_INTERNO", sem_interesse:"TXT_SEM_INTERESSE", momento:"TXT_NAO_PRIORIDADE", pensar:"TXT_PENSAR", preco:"TXT_PRECO", desconfia:"TXT_QUEIMOU", pediu_proposta:"TXT_PROPOSTA", pediu_parar:"TXT_PARAR", sumiu:"TXT_SUMIU", reuniao:"TXT_FECHAR_AGENDA", conversando:"CONVITE"};
+function npSugestao(m){ var n=NP_SUG[m]; return n?String(npVar(n)||""):""; }
+
+/* ---------- casca ---------- */
+function npSair(){ STATE.vend=null; NP.view=null; NP.aberto=null; NP.ret=null; npTry(function(){ localStorage.removeItem("radar_vend"); }); render(); }
+function npIr(v){ NP.view=v; NP.aberto=null; window.scrollTo(0,0); render(); }
+function npMenu(){
+  var v=STATE.vend, itens;
+  if(v.gestor){
+    var tr=npTransferidos().length, par=npParadas("",7).length;
+    itens=[["visao","Visão geral"],["transferidos","Transferidos",tr,true],["funil","CRM"],["time","Time comercial"],["mercado","Inteligência de mercado"],["alertas","Alertas",par,false],["scripts","Respostas prontas"]];
+  } else {
+    var pend=npPendentes(v.id).length, fila=loteDoDia(v.id).fila, conv=npParadas(v.id,0).length;
+    itens=[["hoje","Meu dia"],["followups","Follow-ups",pend,true],["funil","Meu funil",conv,false],["fila","Minha fila",fila,false],["resultados","Meus resultados"],["scripts","Respostas prontas"]];
+  }
+  return itens;
+}
+function npShell(){
+  var v=STATE.vend;
+  if(!NP.view) NP.view=v.gestor?"visao":"hoje";
+  if(v.gestor) STATE.view="historico";
+  var side=el("nav",{class:"np-side","aria-label":"Menu"},[el("div",{class:"cap",text:v.gestor?"GESTÃO":"MEU TRABALHO"})]);
+  npMenu().forEach(function(i){
+    side.appendChild(el("button",{class:"np-nav"+(NP.view===i[0]?" on":""),onclick:function(){ npIr(i[0]); }},[
+      el("span",{text:i[1]}), i[2]?el("span",{class:"b"+(i[3]?" hot":""),text:npNum(i[2])}):null ]));
+  });
+  side.appendChild(el("div",{class:"grow"}));
+  side.appendChild(el("button",{class:"np-nav",onclick:npSair},[el("span",{text:"Sair"})]));
+  side.appendChild(el("div",{class:"np-brand"},[el("img",{src:NP_LOGO,alt:"Novant"}),el("span",{text:"PROSPECT"})]));
+  var main=el("main",{class:"np-main"});
+  var barra=npBarraConfirmar(); if(barra) main.appendChild(barra);
+  var telas={hoje:npViewHoje, followups:npViewFollowups, funil:npViewFunil, fila:npViewFila, resultados:npViewResultados, scripts:npViewScripts,
+             visao:npViewVisao, transferidos:npViewTransferidos, time:npViewTime, mercado:npViewMercado, alertas:npViewAlertas};
+  (telas[NP.view]||telas[v.gestor?"visao":"hoje"])(main);
+  return el("div",{class:"np-app"},[side, main]);
+}
+function npHead(main, sub, titulo, extra){
+  var v=STATE.vend;
+  main.appendChild(el("header",{class:"np-head"},[
+    el("div",{},[el("div",{class:"sub",text:sub}),el("h1",{text:titulo})]),
+    el("div",{class:"np-tools"},[extra||null,
+      el("span",{class:"np-chip",id:"sync","data-s":STATE.sync||"ok",text:npSyncTxt()}),
+      el("span",{class:"np-av",title:v.nome,"aria-label":v.nome,text:iniciais(v.nome)})])
+  ]));
+}
+function npSyncTxt(){
+  return ({ok:"Tudo salvo", enviando:"Salvando", pendente:"Salva quando a internet voltar ("+FILA.length+")", offline:"Modo local"})[STATE.sync]||"Tudo salvo";
+}
+function pintarSync(){
+  var e=document.getElementById("sync"); if(!e) return;
+  e.textContent=npSyncTxt(); e.setAttribute("data-s",STATE.sync||"ok");
+}
+function npSeg(opcoes, atual, aoEscolher){
+  var s=el("div",{class:"seg",role:"group"});
+  opcoes.forEach(function(o){ s.appendChild(el("button",{class:atual===o[0]?"on":"","aria-pressed":atual===o[0]?"true":"false",onclick:function(){ aoEscolher(o[0]); },text:o[1]})); });
+  return s;
+}
+function npKpi(lbl, n, sub, cls){ return el("div",{class:"np-card h "+(cls||"")},[el("span",{class:"lbl",text:lbl}),el("div",{class:"big",text:n}),el("span",{class:"sm",style:"opacity:.7",text:sub||""})]); }
+function npBarra(pct, cls){ return el("div",{class:"bar"},[el("i",{class:cls||"",style:"width:"+Math.max(0,Math.min(100,pct)).toFixed(1)+"%"})]); }
+function npLinhaBarra(rot, pct, val, cls, dica){
+  return el("div",{style:"display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 56px;gap:12px;align-items:center;font-size:13px",title:dica||""},[
+    el("span",{style:"white-space:nowrap;overflow:hidden;text-overflow:ellipsis",text:rot}), npBarra(pct,cls), el("b",{style:"text-align:right",text:val})]);
+}
+function npPl(n, um, varios){ return npNum(n)+" "+(n===1?um:varios); }
+function npVazio(t){ return el("div",{class:"mut",style:"padding:14px 0",text:t}); }
+
+/* ---------- entrada ---------- */
+function npGate(){
+  var dir;
+  if(NP.pin){
+    var erro=el("div",{class:"sm",style:"color:#b3261e;min-height:18px"});
+    var inp=el("input",{class:"fld",id:"np-pin",type:"password",inputmode:"numeric",autocomplete:"off",placeholder:"PIN do gestor",
+      onkeydown:function(e){ if(e.key==="Enter"){ e.preventDefault(); tentar(); } }});
+    var tentar=function(){ if(inp.value===PIN_GESTOR){ var p=NP.pin; NP.pin=null; inp.blur(); entrarComo(p); } else { erro.textContent="PIN incorreto. Tente de novo."; inp.value=""; } };
+    dir=el("div",{style:"width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px"},[
+      el("span",{class:"pill k",style:"align-self:flex-start",text:"Acesso de gestão"}),
+      el("h2",{class:"mid",text:"Olá, "+npPrimeiro(NP.pin.nome)}),
+      el("label",{for:"np-pin",class:"sm mut",text:"Digite o PIN para abrir o painel"}), inp, erro,
+      el("div",{class:"row"},[el("button",{class:"btn",onclick:tentar,text:"Entrar"}),el("button",{class:"btn gh",onclick:function(){ NP.pin=null; inp.blur(); render(); },text:"Voltar"})])
+    ]);
+    setTimeout(function(){ npTry(function(){ inp.focus(); }); },60);
+  } else {
+    var lista=el("div",{class:"np-people"});
+    STATE.equipe.filter(function(p){ return !p.inativo || p.gestor; }).forEach(function(p){
+      lista.appendChild(el("button",{class:"np-person",onclick:function(){ if(p.gestor){ NP.pin=p; render(); } else entrarComo(p); }},[
+        el("span",{class:"np-av",text:iniciais(p.nome)}),
+        el("span",{},[el("div",{style:"font-weight:600",text:p.nome}),el("div",{class:"sm mut",text:p.gestor?"Gestão":"Comercial · "+npNum(nLeadsDe(p.id))+" leads na fila"})])
+      ]));
+    });
+    dir=el("div",{style:"width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px"},[
+      el("span",{class:"pill k",style:"align-self:flex-start",text:"Entrar"}),
+      el("h2",{class:"mid",text:"Quem está usando?"}),
+      el("p",{class:"mut",text:"Escolha seu nome para abrir o seu painel de hoje."}), lista
+    ]);
+  }
+  var tot=0, resp=0;
+  Object.keys(STATE.atividade||{}).forEach(function(vid){ if(NP_FORA[vid]) return; var m=STATE.atividade[vid]; Object.keys(m).forEach(function(k){ var r=m[k]; if(r&&r.s&&r.s!=="novo"){ tot++; if(npRespondeu(r)) resp++; } }); });
+  return el("div",{class:"np-gate"},[
+    el("section",{class:"np-gl"},[
+      el("div",{class:"orb","aria-hidden":"true"}),
+      el("div",{class:"row",style:"position:relative"},[el("img",{src:NP_LOGO,alt:"Novant",style:"height:22px"}),el("span",{style:"font-size:13px;letter-spacing:.32em;color:rgba(249,249,249,.72)",text:"PROSPECT"})]),
+      el("div",{style:"position:relative;display:flex;flex-direction:column;gap:18px"},[
+        el("h1",{text:"Prospecção guiada por dados."}),
+        el("p",{style:"font-size:17px;color:rgba(249,249,249,.68);max-width:520px",text:"Cada contato feito alimenta o sistema. Ele mostra quais segmentos respondem, quem está performando e onde focar."})]),
+      el("div",{class:"np-grid",style:"position:relative;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"},[
+        el("div",{style:"padding:18px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)"},[el("div",{class:"mid",text:npNum(todosLeads().length)}),el("div",{class:"sm",style:"opacity:.65",text:"leads na base"})]),
+        el("div",{style:"padding:18px;border-radius:22px;background:var(--or);color:#050505"},[el("div",{class:"mid",text:npNum(ativos().length)}),el("div",{class:"sm",text:"vendedores ativos"})])
+      ])
+    ]),
+    el("section",{class:"np-gr"},[dir])
+  ]);
+}
+
+/* ---------- cartão guiado: o próximo contato ---------- */
+function npCartaoAgora(vid){
+  var x=npProximo(vid), dia=loteDoDia(vid);
+  if(!x){
+    var msg=dia.fupDia?"Hoje é dia de follow-up e não há nenhum pendente. Tudo em dia."
+      :dia.travado?"Os follow-ups de hoje chegaram ao limite. Os leads novos abrem assim que eles forem feitos."
+      :dia.feitos>=dia.cota?"Meta de hoje batida. Os próximos leads abrem amanhã."
+      :"Não há lead com WhatsApp para trabalhar agora.";
+    return el("article",{class:"np-card"},[el("span",{class:"cap2",text:"PRÓXIMO CONTATO"}),el("div",{class:"mid",text:"Nada pendente agora"}),el("p",{class:"mut",text:msg})]);
+  }
+  var l=x.l, tx=npTaxa(l.nicho), am=npAmostra(l.nicho), texto=npTextoDe(x), link=waLink(l.wa,texto);
+  var espera=x.tipo==="novo"&&Date.now()<NP.libera;
+  var botao=el("a",{class:"btn",id:"np-wa",href:link||"#",target:"_blank",rel:"noopener",style:"flex:1 1 200px",
+    onclick:function(e){ if(Date.now()<NP.libera&&x.tipo==="novo"){ e.preventDefault(); return; } npAbriuWhats(l.id,x.tipo); }},
+    [npTxt(espera?"Aguarde o intervalo":"Abrir no WhatsApp")]);
+  if(espera) botao.setAttribute("disabled","");
+  var meta=[String(l.nicho||"").replace("/"," · "), l.cidade, l.cap?("capital R$ "+npNum(l.cap)):""].filter(Boolean).join(" · ");
+  return el("article",{class:"np-card"},[
+    el("div",{class:"row sb wrap"},[
+      el("span",{class:"cap2",text:x.tipo==="fup"?"FOLLOW-UP DE HOJE · "+x.resto+" na fila":"LEAD NOVO · "+x.resto+" para hoje"}),
+      el("span",{class:"pill "+(tx>=0.12?"o":"k"),title:am[1]+" respostas em "+am[0]+" contatos deste nicho",text:"Chance "+npFaixa(tx).toLowerCase()+" · "+npPct(tx)})]),
+    el("div",{},[el("button",{class:"mid",style:"border:0;background:transparent;padding:0;text-align:left",onclick:function(){ NP.aberto=l.id; render(); },text:l.empresa}),
+      el("p",{class:"mut",style:"margin-top:6px;font-size:14px",text:meta})]),
+    x.tipo==="fup"?el("div",{class:"row wrap"},[el("span",{class:"pill",text:rotuloPasso(x.it.p)}),el("span",{class:"pill",text:"última mensagem em "+dataBR(x.it.reg.d)})]):null,
+    el("div",{class:"msg",text:texto}),
+    texto.indexOf("[Nome]")>=0?el("span",{class:"pill w",style:"align-self:flex-start;white-space:normal",text:"Troque [Nome] pelo nome da pessoa antes de enviar"}):null,
+    el("p",{class:"sm mut",text:String(npVar("DICA_NOME_BIO")||"")}),
+    el("div",{class:"row wrap"},[botao,
+      el("button",{class:"btn gh",onclick:function(){ npCopiar(texto); },text:"Copiar texto"}),
+      el("button",{class:"btn gh",onclick:function(){ NP.aberto=l.id; render(); },text:"Abrir ficha"})]),
+    espera?el("p",{class:"sm mut",id:"np-count",text:"Intervalo de segurança entre envios, para proteger o seu número."}):null
+  ]);
+}
+
+/* ---------- vendedor: Meu dia ---------- */
+function npViewHoje(main){
+  var v=STATE.vend, dia=loteDoDia(v.id), fd=fupsDoDia(v.id), st=estatVend(v), pend=npPendentes(v.id), par=npParadas(v.id,3);
+  npHead(main, npHojeBR()+" · "+(dia.fupDia?"dia de follow-up":"dia de leads novos"), npSaudacao()+", "+npPrimeiro(v.nome));
+  var alvo=dia.fupDia?Math.max(fd.feitos+fd.hoje,1):dia.cota, feito=dia.fupDia?fd.feitos:dia.feitos, pct=Math.min(1,alvo?feito/alvo:0);
+  var C=540, anel='<svg role="img" aria-label="'+feito+' de '+alvo+'" width="140" height="140" viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/><circle cx="100" cy="100" r="86" fill="none" stroke="#E85002" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(0)+'" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/><text x="100" y="98" text-anchor="middle" fill="#F9F9F9" font-size="46" font-weight="600">'+feito+'</text><text x="100" y="126" text-anchor="middle" fill="rgba(249,249,249,.6)" font-size="15">de '+alvo+'</text></svg>';
+  var media=npMediaTime();
+  main.appendChild(el("section",{class:"np-grid"},[
+    el("div",{class:"np-card dark h span2",style:"flex-direction:row;flex-wrap:wrap;align-items:center;gap:24px"},[
+      el("div",{class:"np-glow","aria-hidden":"true"}), el("div",{html:anel,style:"flex:0 0 auto;position:relative"}),
+      el("div",{style:"position:relative;flex:1 1 200px;display:flex;flex-direction:column;gap:8px"},[
+        el("span",{class:"cap2",text:dia.fupDia?"FOLLOW-UPS DO DIA":"META DO DIA"}),
+        el("div",{class:"mid",text:pct>=1?"Meta batida":(alvo-feito)+" para bater a meta"}),
+        el("p",{class:"mut",style:"font-size:14px",text:dia.fupDia?"Hoje não entra lead novo. O dia é dos follow-ups.":pend.length?"Faça primeiro os "+pend.length+" follow-ups de hoje. Depois os leads novos abrem.":"Primeiras mensagens enviadas hoje."})])
+    ]),
+    el("div",{class:"np-card h"},[el("span",{class:"lbl",text:"Taxa de resposta"}),el("div",{class:"big",text:npPct(st.taxa)}),npBarra(media?Math.min(100,st.taxa/Math.max(media,0.0001)*60):0),
+      el("span",{class:"sm mut",text:st.respostas+" respostas em "+npNum(st.contatados)+" contatos. Média do time: "+npPct(media)})]),
+    el("div",{class:"np-card glass h"},[el("span",{class:"lbl",text:"Conversas abertas"}),el("div",{class:"big",text:String(npParadas(v.id,0).length)}),
+      el("span",{class:"sm mut",text:npPl(st.reunioes,"reunião marcada","reuniões marcadas")}),
+      par.length?el("button",{class:"pill w",style:"border:0;align-self:flex-start",onclick:function(){ npIr("funil"); },text:par.length+" paradas há 3 dias ou mais"}):null])
+  ]));
+  main.appendChild(el("section",{class:"np-grid w"},[
+    npCartaoAgora(v.id),
+    el("div",{style:"display:flex;flex-direction:column;gap:20px;min-width:0"},[
+      el("article",{class:"np-card"},[
+        el("div",{class:"row sb"},[el("h2",{class:"t",text:"Follow-ups de hoje"}),el("button",{class:"pill",style:"border:0",onclick:function(){ npIr("followups"); },text:"Ver todos · "+pend.length})]),
+        npListaItens(pend.slice(0,5), "Nenhum follow-up para hoje.")]),
+      el("article",{class:"np-card glass"},[
+        el("h2",{class:"t",text:"Conversas que pedem atenção"}),
+        npListaParadas(par.slice(0,5), "Nenhuma conversa parada.")])
+    ])
+  ]));
+  var rk=npRankingSemana();
+  if(rk) main.appendChild(rk);
+}
+function npMediaTime(){
+  var n=0, r=0;
+  ativos().forEach(function(p){ var s=estatVend(p); n+=s.contatados; r+=s.respostas; });
+  return n?r/n:NP_BASE.media;
+}
+function npListaItens(itens, vazio){
+  if(!itens.length) return npVazio(vazio);
+  var tipos={fria:"Follow-up",quente:"Retomada",recepcao:"Cobrar a recepção",proposta:"Com o dono",reuniao:"Confirmar reunião"};
+  return el("div",{class:"list"},itens.map(function(it){
+    var dias=it.venc?diasDesde(it.venc):0, l=it.l;
+    return el("div",{class:"li"},[
+      el("span",{class:"np-av s","aria-hidden":"true",text:iniciais(l.empresa)}),
+      el("div",{class:"tx"},[el("button",{class:"nm",onclick:function(){ NP.aberto=l.id; render(); },text:l.empresa}),
+        el("div",{class:"sm mut",text:(tipos[it.tipo]||"")+(it.feito?" · feito hoje":dias>0?" · atrasado "+dias+(dias===1?" dia":" dias"):" · vence hoje")})]),
+      it.feito?el("span",{class:"pill",text:"Feito"}):el("button",{class:"btn sm",onclick:function(){ NP.aberto=l.id; render(); },text:"Abrir"})
+    ]);
+  }));
+}
+function npListaParadas(lista, vazio){
+  if(!lista.length) return npVazio(vazio);
+  return el("div",{class:"list"},lista.map(function(x){
+    return el("div",{class:"li"},[
+      el("div",{class:"tx"},[el("button",{class:"nm",onclick:function(){ NP.aberto=x.l.id; render(); },text:x.l.empresa}),
+        el("div",{class:"sm mut",text:(STATE.vend.gestor?nomeVend(x.l.vend)+" · ":"")+"parada há "+x.d+(x.d===1?" dia":" dias")})]),
+      el("span",{class:"pill "+(x.d>=7?"o":"w"),text:STATUS[x.r.s]?STATUS[x.r.s].r:x.r.s})
+    ]);
+  }));
+}
+function npRankingSemana(){
+  var linhas=npTry(function(){ return rkOrdenar(rkContar(inicioSemana(HOJE),HOJE),"msgs","reun"); }, null);
+  if(!linhas||!linhas.length) return null;
+  var max=Math.max.apply(null, linhas.map(function(x){ return x.msgs; }).concat([1]));
+  return el("section",{class:"np-card"},[
+    el("div",{class:"row sb wrap"},[el("h2",{class:"t",text:"Ranking da semana"}),el("span",{class:"sm mut",text:"Mensagens enviadas desde segunda"})]),
+    el("div",{style:"display:flex;flex-direction:column;gap:10px"},linhas.map(function(x){
+      var eu=x.p.id===STATE.vend.id;
+      return el("div",{style:"display:grid;grid-template-columns:28px minmax(90px,170px) minmax(0,1fr) 110px;gap:12px;align-items:center;font-size:14px"},[
+        el("b",{text:x.pos+"º"}), el("span",{style:eu?"font-weight:600":"",text:x.p.nome+(eu?" (você)":"")}), npBarra(x.msgs/max*100, eu?"o":""),
+        el("span",{class:"sm",style:"text-align:right",text:x.msgs+" msgs · "+x.reun+" reun."})]);
+    }))
+  ]);
+}
+
+/* ---------- vendedor: follow-ups ---------- */
+function npViewFollowups(main){
+  var v=STATE.vend, itens=npItens(v.id), pend=npPendentes(v.id), fd=fupsDoDia(v.id);
+  var feitos=itens.filter(function(it){ return it.feito; });
+  var prox=itens.filter(function(it){ return !it.feito&&it.venc&&diasDesde(it.venc)<0; }).sort(function(a,b){ return a.venc<b.venc?-1:1; });
+  npHead(main, "Quem não respondeu recebe um follow-up dois dias depois", "Follow-ups");
+  main.appendChild(el("section",{class:"np-grid"},[
+    npKpi("Para fazer hoje", String(pend.length), "atrasados e vencendo hoje", pend.length?"or":""),
+    npKpi("Feitos hoje", String(feitos.length), "follow-ups e retomadas"),
+    npKpi("Próximos dias", String(prox.length), "em acompanhamento", "glass"),
+    npKpi("Voltam amanhã", String(fd.espera), "acima do limite diário de "+fd.teto)
+  ]));
+  main.appendChild(el("section",{class:"np-grid w"},[
+    el("article",{class:"np-card"},[el("h2",{class:"t",text:"Para fazer hoje"}),npListaItens(pend.slice(0,80),"Nenhum follow-up para hoje. Tudo em dia.")]),
+    el("div",{style:"display:flex;flex-direction:column;gap:20px;min-width:0"},[
+      el("article",{class:"np-card glass"},[el("h2",{class:"t",text:"Feitos hoje"}),npListaItens(feitos.slice(0,40),"Nada feito ainda hoje.")]),
+      el("article",{class:"np-card"},[el("h2",{class:"t",text:"Próximos dias"}),
+        prox.length?el("div",{class:"list"},prox.slice(0,40).map(function(it){ return el("div",{class:"li"},[
+          el("div",{class:"tx"},[el("button",{class:"nm",onclick:function(){ NP.aberto=it.l.id; render(); },text:it.l.empresa}),el("div",{class:"sm mut",text:"vence em "+dataBR(it.venc)})])]); })):npVazio("Ninguém aguardando follow-up.")])
+    ])
+  ]));
+}
+
+/* ---------- funil (CRM) ---------- */
+function npViewFunil(main){
+  var v=STATE.vend, filtro=v.gestor?NP.fvend:v.id, cols={}, enc=0, bloq=0;
+  NP_ETAPAS.forEach(function(e){ cols[e.id]=[]; });
+  todosLeads().forEach(function(l){
+    if(filtro && l.vend!==filtro) return;
+    var r=npReg(l); if(!r||!r.s||r.s==="novo") return;
+    if(r.s==="perdido"){ enc++; return; } if(r.s==="bloqueado"){ bloq++; return; }
+    NP_ETAPAS.forEach(function(e){ if(e.st.indexOf(r.s)>=0) cols[e.id].push({l:l, r:r}); });
+  });
+  var extra=null;
+  if(v.gestor){
+    extra=el("select",{class:"fld",style:"width:auto;height:44px;border-radius:999px","aria-label":"Filtrar por vendedor",onchange:function(e){ NP.fvend=e.target.value; e.target.blur(); render(); }},
+      [el("option",{value:"",text:"Todo o time"})].concat(ativos().map(function(p){ var o=el("option",{value:p.id,text:p.nome}); if(NP.fvend===p.id) o.selected=true; return o; })));
+  }
+  npHead(main, "Cada marcação move o lead de etapa sozinha", v.gestor?"CRM de prospecção":"Meu funil", extra);
+  var grade=el("div",{});
+  NP_ETAPAS.forEach(function(e){
+    var lista=cols[e.id].sort(function(a,b){ return String(b.r.d)<String(a.r.d)?-1:1; });
+    var col=el("div",{class:"col"+(e.id==="dono"?" dk":"")},[
+      el("div",{class:"row sb"},[el("b",{style:"font-size:14px",text:e.nome}),el("span",{class:"pill "+(e.id==="conversa"||e.id==="reuniao"?"o":"k"),text:npNum(lista.length)})]),
+      el("div",{class:"sm",style:"opacity:.65;min-height:34px",text:e.sub})]);
+    lista.slice(0,12).forEach(function(x){
+      var d=diasDesde(x.r.d), venc=vencimento(x.r);
+      col.appendChild(el("button",{class:"kc",onclick:function(){ NP.aberto=x.l.id; render(); }},[
+        el("b",{style:"font-size:14px;line-height:1.25",text:x.l.empresa}),
+        el("span",{class:"sm mut",text:[String(x.l.nicho||"").split("/").pop(), cidadeDe(x.l)].filter(Boolean).join(" · ")}),
+        el("span",{class:"row sb"},[
+          el("span",{class:"pill"+(e.id==="conversa"&&d>=3?" w":""),text:venc&&diasDesde(venc)<0?"Próximo passo "+dataBR(venc):d===0?"Hoje":"Há "+d+(d===1?" dia":" dias")}),
+          el("span",{class:"np-av s",title:nomeVend(x.l.vend),"aria-label":nomeVend(x.l.vend),text:iniciais(nomeVend(x.l.vend))})])
+      ]));
+    });
+    if(lista.length>12) col.appendChild(el("span",{class:"sm",style:"opacity:.6",text:"e mais "+npNum(lista.length-12)}));
+    if(!lista.length) col.appendChild(el("span",{class:"sm",style:"opacity:.6",text:"Nenhum lead nesta etapa"}));
+    grade.appendChild(col);
+  });
+  main.appendChild(el("section",{class:"kan"},[grade]));
+  var novos=todosLeads().filter(function(l){ return (!filtro||l.vend===filtro)&&statusDe(l.vend,l.id)==="novo"; }).length;
+  main.appendChild(el("section",{class:"np-grid"},[
+    npKpi("Aguardando primeiro contato", npNum(novos), "leads na fila", "or"),
+    npKpi("Encerrados", npNum(enc), "ficam guardados com o motivo"),
+    npKpi("Não contatar", npNum(bloq), "bloqueados para todo o time", "glass")
+  ]));
+}
+
+/* ---------- vendedor: fila ---------- */
+function npViewFila(main){
+  var v=STATE.vend, dia=loteDoDia(v.id);
+  var fila=todosLeads().filter(function(l){ return l.vend===v.id&&statusDe(v.id,l.id)==="novo"; }).sort(ordemFila);
+  npHead(main, npNum(fila.length)+" leads aguardando o primeiro contato", "Minha fila");
+  var hoje=npNovosHoje(v.id), ids={}; hoje.forEach(function(l){ ids[l.id]=1; });
+  var linha=function(l){ var tx=npTaxa(l.nicho); return el("div",{class:"li"},[
+    el("span",{class:"np-av s","aria-hidden":"true",text:iniciais(l.empresa)}),
+    el("div",{class:"tx"},[el("button",{class:"nm",onclick:function(){ NP.aberto=l.id; render(); },text:l.empresa}),el("div",{class:"sm mut",text:[String(l.nicho||"").replace("/"," · "),l.cidade].filter(Boolean).join(" · ")})]),
+    el("span",{class:"pill "+(tx>=0.12?"o":""),text:npPct(tx)})]); };
+  main.appendChild(el("section",{class:"np-grid w"},[
+    el("article",{class:"np-card"},[el("div",{class:"row sb wrap"},[el("h2",{class:"t",text:"Liberados para hoje"}),el("span",{class:"sm mut",text:dia.feitos+" de "+dia.cota+" enviados"})]),
+      hoje.length?el("div",{class:"list"},hoje.map(linha)):npVazio(dia.fupDia?"Hoje é dia de follow-up, não entra lead novo.":dia.travado?"Os leads novos abrem depois dos follow-ups de hoje.":"A cota de hoje já foi usada."),
+      el("p",{class:"sm mut",text:"A porcentagem é a chance de resposta do nicho, calculada com o histórico da operação."})]),
+    el("article",{class:"np-card glass"},[el("h2",{class:"t",text:"Próximos da fila"}),
+      el("div",{class:"list"},fila.filter(function(l){ return !ids[l.id]; }).slice(0,40).map(linha)),
+      el("p",{class:"sm mut",text:"A cada dia entram "+dia.cota+" leads novos, depois que os follow-ups estiverem em dia."})])
+  ]));
+}
+
+/* ---------- vendedor: resultados ---------- */
+function npViewResultados(main){
+  var v=STATE.vend, st=estatVend(v), m=STATE.atividade[v.id]||{}, mot={}, inv=0;
+  Object.keys(m).forEach(function(k){ var r=m[k]; if(!r||!r.m) return; mot[r.m]=(mot[r.m]||0)+1; if(r.m==="contato_errado"||r.m==="nao_decisor") inv++; });
+  npHead(main, "Tudo o que você já trabalhou", "Meus resultados");
+  main.appendChild(el("section",{class:"np-grid"},[
+    npKpi("Empresas contatadas", npNum(st.contatados), "no total"),
+    npKpi("Responderam", npNum(st.respostas), npPct(st.taxa)+" dos contatos"),
+    npKpi("Reuniões", npNum(st.reunioes), "marcadas por você", "or"),
+    npKpi("Contatos inválidos", npNum(inv), st.contatados?npPct(inv/st.contatados)+" da sua fila":"", "dark")
+  ]));
+  var obj=MOTIVOS.filter(function(x){ return x.g==="Objeção"||x.g==="Pediu outra coisa"; }).map(function(x){ return [x.rot, mot[x.id]||0]; }).filter(function(x){ return x[1]>0; }).sort(function(a,b){ return b[1]-a[1]; });
+  var max=obj.length?obj[0][1]:1;
+  main.appendChild(el("section",{class:"np-grid w"},[
+    el("article",{class:"np-card"},[el("h2",{class:"t",text:"O que os clientes responderam"}),
+      obj.length?el("div",{style:"display:flex;flex-direction:column;gap:10px"},obj.map(function(o){ return npLinhaBarra(o[0], o[1]/max*100, String(o[1])); })):npVazio("Ainda sem respostas classificadas.")]),
+    npRankingSemana()||el("article",{class:"np-card glass"},[el("h2",{class:"t",text:"Ranking da semana"}),npVazio("O ranking aparece quando houver mensagens na semana.")])
+  ]));
+}
+
+/* ---------- respostas prontas ---------- */
+function npViewScripts(main){
+  npHead(main, "Textos aprovados para cada situação da conversa", "Respostas prontas");
+  var bib=npTry(function(){ return BIBLIOTECA; }, [])||[];
+  if(!bib.length){ main.appendChild(el("div",{class:"np-card"},[npVazio("Biblioteca indisponível.")])); return; }
+  var g=el("section",{class:"np-grid w"});
+  bib.forEach(function(b){
+    var corpo=el("div",{class:"msg",text:String(b[1]||""),style:"display:none"});
+    g.appendChild(el("article",{class:"np-card h"},[
+      el("h2",{class:"t",text:String(b[0]||"")}), el("p",{class:"sm mut",text:String(b[2]||"")}), corpo,
+      el("div",{class:"row wrap"},[
+        el("button",{class:"btn sm",onclick:function(e){ var a=corpo.style.display==="none"; corpo.style.display=a?"block":"none"; e.target.textContent=a?"Fechar texto":"Ver texto"; },text:"Ver texto"}),
+        el("button",{class:"btn gh sm",onclick:function(){ npCopiar(String(b[1]||"")); },text:"Copiar"})])
+    ]));
+  });
+  main.appendChild(g);
+}
+
+/* ---------- donos: números do período ---------- */
+function npIni(){ return NP.per==="hoje"?HOJE:NP.per==="7d"?somaDias(HOJE,-6):NP.per==="mes"?HOJE.slice(0,7)+"-01":""; }
+function npTodos(fn){
+  Object.keys(STATE.atividade||{}).forEach(function(vid){
+    if(NP_FORA[vid]) return;
+    var m=STATE.atividade[vid]||{};
+    Object.keys(m).forEach(function(k){ var r=m[k]; if(r&&r.s&&r.s!=="novo"&&r.d) fn(vid,k,r); });
+  });
+}
+function npResumo(ini){
+  var s={n:0,resp:0,conv:0,reun:0,dono:0,fech:0,inv:0,mot:{},sem:{}};
+  npTodos(function(vid,k,r){
+    if(ini && r.d<ini) return;
+    s.n++; if(npRespondeu(r)) s.resp++;
+    if(["conversa","ret1","ret2"].indexOf(r.s)>=0) s.conv++;
+    if(r.s==="reuniao") s.reun++; if(r.s==="proposta") s.dono++; if(r.s==="fechado") s.fech++;
+    if(r.m==="contato_errado"||r.m==="nao_decisor") s.inv++;
+    if(r.m) s.mot[r.m]=(s.mot[r.m]||0)+1;
+    var w=inicioSemana(r.d), x=s.sem[w]||(s.sem[w]=[0,0]); x[0]++; if(npRespondeu(r)) x[1]++;
+  });
+  return s;
+}
+function npPeriodoSeg(){ return npSeg([["hoje","Hoje"],["7d","7 dias"],["mes","Este mês"],["tudo","Tudo"]], NP.per, function(p){ NP.per=p; render(); }); }
+function npViewVisao(main){
+  var s=npResumo(npIni()), tr=npTransferidos(), par=npParadas("",7), venc=0, parados=[];
+  ativos().forEach(function(p){ venc+=npPendentes(p.id).length+fupsDoDia(p.id).espera; var t=toquesHoje(p.id); if(!t.total) parados.push(p.nome); });
+  npHead(main, "Pela data da última marcação de cada empresa", "Visão geral", npPeriodoSeg());
+  var al=el("section",{class:"np-grid"});
+  al.appendChild(el("button",{class:"np-card h "+(tr.length?"or":""),style:"border:0;text-align:left",onclick:function(){ npIr("transferidos"); }},[el("span",{class:"lbl",text:"Transferidos para os donos"}),el("div",{class:"big",text:String(tr.length)}),el("span",{class:"sm",style:"opacity:.75",text:tr.length?"aguardando contato de vocês":"nenhum aguardando"})]));
+  al.appendChild(el("button",{class:"np-card h "+(par.length?"warn":""),style:"border:0;text-align:left",onclick:function(){ npIr("alertas"); }},[el("span",{class:"lbl",text:"Conversas paradas há 7 dias"}),el("div",{class:"big",text:String(par.length)}),el("span",{class:"sm",style:"opacity:.75",text:"respostas sem retomada"})]));
+  al.appendChild(npKpi("Follow-ups pendentes", npNum(venc), "do time, para hoje", "glass"));
+  al.appendChild(npKpi("Sem marcação hoje", String(parados.length), parados.length?parados.slice(0,4).join(", ")+(parados.length>4?" e outros":""):"todos já marcaram algo", parados.length?"dark":""));
+  main.appendChild(al);
+  main.appendChild(el("section",{class:"np-grid",style:"grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"},[
+    npKpi("Empresas contatadas", npNum(s.n), "no período"),
+    npKpi("Responderam", npNum(s.resp), s.n?npPct(s.resp/s.n)+" dos contatos":""),
+    npKpi("Conversas abertas", npNum(s.conv), s.n?npPct(s.conv/s.n,2)+" dos contatos":"", "glass"),
+    npKpi("Reuniões e fechamentos", npNum(s.reun+s.dono+s.fech), npPl(s.fech,"contrato fechado","contratos fechados"), "or"),
+    npKpi("Contatos inválidos", npNum(s.inv), s.n?npPct(s.inv/s.n)+" do esforço":"", "dark")
+  ]));
+  var semanas=Object.keys(s.sem).sort().slice(-12), max=Math.max.apply(null, semanas.map(function(w){ return s.sem[w][0]; }).concat([1]));
+  var graf=el("div",{class:"chart",style:"grid-template-columns:repeat("+Math.max(semanas.length,1)+",minmax(0,1fr))"});
+  semanas.forEach(function(w,i){ var x=s.sem[w];
+    graf.appendChild(el("div",{class:"c",title:x[0]+" empresas, "+x[1]+" respostas"},[
+      el("span",{style:"opacity:.75",text:x[0]?npPct(x[1]/x[0],0):""}),
+      el("i",{class:x[0]===max?"o":"",style:"height:"+Math.max(4,Math.round(x[0]/max*160))+"px;animation-delay:"+(i*40)+"ms"}),
+      el("span",{style:"opacity:.55",text:dataBR(w)})])); });
+  var fu=[["Contatadas",s.n],["Responderam",s.resp],["Em conversa",s.conv],["Reunião ou com os donos",s.reun+s.dono],["Fechadas",s.fech]];
+  main.appendChild(el("section",{class:"np-grid w"},[
+    el("article",{class:"np-card dark h span2"},[el("div",{class:"np-glow","aria-hidden":"true"}),
+      el("div",{style:"position:relative"},[el("h2",{class:"t",text:"Empresas contatadas por semana"}),el("p",{class:"sm mut",style:"margin-top:4px",text:"Acima de cada barra, a taxa de resposta da semana"})]),
+      semanas.length?el("div",{style:"position:relative"},[graf]):npVazio("Sem dados no período.")]),
+    el("article",{class:"np-card h"},[el("h2",{class:"t",text:"Funil"}),
+      el("div",{style:"display:flex;flex-direction:column;gap:12px"},fu.map(function(f,i){ return el("div",{},[
+        el("div",{class:"row sb",style:"font-size:13px;margin-bottom:6px"},[el("span",{text:f[0]}),el("b",{text:npNum(f[1])})]), npBarra(s.n?f[1]/s.n*100:0, i?"o":"")]); })),
+      el("p",{class:"sm mut",text:s.resp?"De cada 100 respostas, "+Math.round(s.conv/s.resp*100)+" viram conversa aberta.":"Sem respostas no período."})])
+  ]));
+  var obj=MOTIVOS.filter(function(x){ return x.g==="Objeção"||x.id==="sumiu"||x.id==="pediu_parar"; }).map(function(x){ return [x.rot, s.mot[x.id]||0]; }).filter(function(x){ return x[1]>0; }).sort(function(a,b){ return b[1]-a[1]; });
+  var mo=obj.length?obj[0][1]:1;
+  main.appendChild(el("section",{class:"np-grid w"},[
+    npHeatCard(),
+    el("article",{class:"np-card h"},[el("div",{},[el("h2",{class:"t",text:"Por que dizem não"}),el("p",{class:"sm mut",style:"margin-top:4px",text:"Objeções marcadas pelo time, em número de empresas"})]),
+      obj.length?el("div",{style:"display:flex;flex-direction:column;gap:10px"},obj.map(function(o,i){ return npLinhaBarra(o[0], o[1]/mo*100, String(o[1]), i<2?"":"g"); })):npVazio("Sem objeções no período."),
+      s.inv?el("div",{class:"np-card warn",style:"padding:16px;border-radius:20px;font-size:13px",text:"Contatos inválidos no período: "+npNum(s.inv)+". Número errado: "+npNum(s.mot.contato_errado||0)+". Pessoa que não decide: "+npNum(s.mot.nao_decisor||0)+"."}):null])
+  ]));
+}
+function npHeatCard(){
+  var H={}, total=0, max=1;
+  (HIST.linhas||[]).forEach(function(x){ if(!x||!x.ts||NP_FORA[x.vend]) return; var t=new Date(x.ts); if(isNaN(t)) return;
+    var k=((t.getDay()+6)%7)+"-"+t.getHours(); H[k]=(H[k]||0)+1; total++; if(H[k]>max) max=H[k]; });
+  var card=el("article",{class:"np-card glass h"},[el("div",{},[el("h2",{class:"t",text:"Quando o time trabalha"}),el("p",{class:"sm mut",style:"margin-top:4px",text:total?npNum(total)+" toques registrados, por dia e hora":"O histórico de toques ainda está carregando"})])]);
+  if(!total) return card;
+  var g=el("div",{class:"heat"}), h, d, dias=["Seg","Ter","Qua","Qui","Sex","Sáb"];
+  g.appendChild(el("span",{}));
+  for(h=7;h<=18;h++) g.appendChild(el("span",{style:"text-align:center",text:h+"h"}));
+  for(d=0;d<6;d++){ g.appendChild(el("span",{text:dias[d]}));
+    for(h=7;h<=18;h++){ var v=H[d+"-"+h]||0; g.appendChild(el("b",{title:dias[d]+" "+h+"h: "+v+" toques",style:v?"background:rgba(232,80,2,"+(0.14+v/max*0.86).toFixed(2)+")":""})); } }
+  card.appendChild(g);
+  return card;
+}
+
+/* ---------- donos: transferidos ---------- */
+function npViewTransferidos(main){
+  var v=STATE.vend, eu=npPrimeiro(v.nome), todos=npTransferidos();
+  var lista=NP.trTodos?todos:todos.filter(function(x){ return !x.t||x.t.para===eu; });
+  npHead(main, "Leads que os vendedores passaram para vocês", "Transferidos",
+    npSeg([["eu","Para mim"],["todos","Todos"]], NP.trTodos?"todos":"eu", function(k){ NP.trTodos=(k==="todos"); render(); }));
+  if(!lista.length){ main.appendChild(el("div",{class:"np-card"},[el("div",{class:"mid",text:"Nenhum lead aguardando"}),el("p",{class:"mut",text:"Quando um vendedor transferir uma conversa, ela aparece aqui com o motivo e o recado."})])); return; }
+  var g=el("section",{class:"np-grid w"});
+  lista.forEach(function(x){
+    var l=x.l, t=x.t||{}, txt=npTextoDono(l, nomeVend(l.vend)), link=waLink(l.wa, txt);
+    g.appendChild(el("article",{class:"np-card h"},[
+      el("div",{class:"row sb wrap"},[el("span",{class:"pill "+(x.d>=1?"o":"k"),text:x.d===0?"Transferido hoje":"Aguardando há "+x.d+(x.d===1?" dia":" dias")}),el("span",{class:"sm mut",text:"por "+(t.por||nomeVend(l.vend))+(t.para?" para "+t.para:"")})]),
+      el("button",{class:"mid",style:"border:0;background:transparent;padding:0;text-align:left",onclick:function(){ NP.aberto=l.id; render(); },text:l.empresa}),
+      el("p",{class:"mut",style:"font-size:14px",text:[String(l.nicho||"").replace("/"," · "),l.cidade,l.wa].filter(Boolean).join(" · ")}),
+      t.motivo?el("div",{class:"row wrap"},[el("span",{class:"pill w",text:t.motivo})]):null,
+      t.recado?el("div",{class:"msg",style:"background:var(--soft);color:var(--ink)",text:t.recado}):null,
+      el("div",{class:"row wrap"},[
+        link?el("a",{class:"btn",href:link,target:"_blank",rel:"noopener",text:"Abrir WhatsApp do cliente"}):el("span",{class:"pill w",text:"Sem WhatsApp cadastrado"}),
+        el("button",{class:"btn gh",onclick:function(){ NP.aberto=l.id; render(); },text:"Abrir ficha"})])
+    ]));
+  });
+  main.appendChild(g);
+}
+
+/* ---------- donos: time ---------- */
+function npViewTime(main){
+  npHead(main, "Quem está prospectando e com que resultado", "Time comercial",
+    npSeg([["hoje","Hoje"],["semana","Semana"],["mes","Mês"],["tudo","Tudo"]], NP.rk, function(k){ NP.rk=k; render(); }));
+  var ini=NP.rk==="hoje"?HOJE:NP.rk==="semana"?inicioSemana(HOJE):NP.rk==="mes"?inicioMes(HOJE):"";
+  var por={};
+  if(ini){
+    npTry(function(){ return eventosHistorico(); }, []).forEach(function(e){
+      if(NP_FORA[e.vend]||e.d<ini||e.d>HOJE) return;
+      var p=por[e.vend]||(por[e.vend]={prim:{},fup:{},resp:{},reun:{}});
+      if(e.s==="contatado") p.prim[e.lead]=1; else if(FUPS.indexOf(e.s)>=0) p.fup[e.lead+e.s]=1;
+      if(RESPONDEU.indexOf(e.s)>=0||NP_RESP_M[e.m]) p.resp[e.lead]=1;
+      if(e.s==="reuniao") p.reun[e.lead]=1;
+    });
+  }
+  var linhas=[];
+  STATE.equipe.forEach(function(p){
+    if(NP_FORA[p.id]) return;
+    var st=estatVend(p), x, n=function(o){ return Object.keys(o||{}).length; };
+    if(ini){ var q=por[p.id]||{}; x={prim:n(q.prim),fup:n(q.fup),resp:n(q.resp),reun:n(q.reun)}; }
+    else x={prim:st.contatados,fup:0,resp:st.respostas,reun:st.reunioes};
+    var ativo=!p.inativo&&prospecta(p);
+    if(!ativo && !(x.prim||x.fup||x.resp)) return;
+    linhas.push({p:p, x:x, ativo:ativo, dia:ativo?loteDoDia(p.id):null, fila:ativo?nLeadsDe(p.id):0, conv:npParadas(p.id,0).length});
+  });
+  linhas.sort(function(a,b){ return (b.x.prim+b.x.fup)-(a.x.prim+a.x.fup); });
+  var cab=["Vendedor", ini?"1ªs mensagens":"Contatos", ini?"Follow-ups":"", "Respostas", "Taxa", "Reuniões", "Hoje", "Fila"].filter(Boolean);
+  var tb=el("table",{class:"tb"},[el("thead",{},[el("tr",{},cab.map(function(c){ return el("th",{text:c}); }))])]);
+  var corpo=el("tbody",{});
+  linhas.forEach(function(r){
+    var base=r.x.prim||0, taxa=base?r.x.resp/base:0;
+    var cel=[el("td",{},[el("span",{class:"row"},[el("span",{class:"np-av s","aria-hidden":"true",text:iniciais(r.p.nome)}),el("b",{text:r.p.nome}),el("span",{class:"pill"+(r.ativo?" o":""),text:r.ativo?"ativo":r.p.gestor?"gestão":"saiu"})])]),
+      el("td",{text:npNum(r.x.prim)})];
+    if(ini) cel.push(el("td",{text:npNum(r.x.fup)}));
+    cel.push(el("td",{text:npNum(r.x.resp)}));
+    cel.push(el("td",{},[el("span",{class:"row"},[el("span",{style:"display:inline-block;width:80px"},[npBarra(Math.min(100,taxa/0.22*100))]),npTxt(base?npPct(taxa):"")])]));
+    cel.push(el("td",{text:npNum(r.x.reun)}));
+    cel.push(el("td",{text:r.dia?(r.dia.fupDia?"follow-up":r.dia.feitos+" de "+r.dia.cota):""}));
+    cel.push(el("td",{text:r.ativo?npNum(r.fila):""}));
+    corpo.appendChild(el("tr",{},cel));
+  });
+  tb.appendChild(corpo);
+  main.appendChild(el("section",{class:"np-card"},[
+    el("div",{class:"row sb wrap"},[el("h2",{class:"t",text:"Ranking do comercial"}),el("span",{class:"sm mut",text:ini?"Toques registrados de "+dataBR(ini)+" até hoje":"Estado atual de cada empresa trabalhada"})]),
+    linhas.length?el("div",{class:"scroll"},[tb]):npVazio("Sem atividade no período.")]));
+  var rk=npRankingSemana(); if(rk) main.appendChild(rk);
+}
+
+/* ---------- donos: inteligência de mercado ---------- */
+function npViewMercado(main){
+  var v=npVivo(), linhas=[], chaves={};
+  Object.keys(NP_BASE.sub).concat(Object.keys(v.sub)).forEach(function(k){ chaves[k]=1; });
+  Object.keys(chaves).forEach(function(k){ var s=npSoma(NP_BASE.sub[k], v.sub[k]); if(s[0]>=40) linhas.push([k, s[0], s[1], s[1]/s[0]]); });
+  linhas.sort(function(a,b){ return b[3]-a[3]; });
+  var base={}, alta=0, baixa=0, altaN={}, baixaN={};
+  todosLeads().forEach(function(l){ if(statusDe(l.vend,l.id)!=="novo") return; var tx=npTaxa(l.nicho), k=String(l.nicho||"").split("/").pop();
+    if(tx>=0.12){ alta++; altaN[k]=(altaN[k]||0)+1; } else if(tx<0.065){ baixa++; baixaN[k]=(baixaN[k]||0)+1; } });
+  var nomes=function(o){ return Object.keys(o).sort(function(a,b){ return o[b]-o[a]; }).slice(0,6).join(", ").toLowerCase(); };
+  npHead(main, "Histórico até "+NP_BASE.ate+" somado ao que o time marca agora", "Inteligência de mercado");
+  main.appendChild(el("section",{class:"np-card dark"},[el("div",{class:"np-glow","aria-hidden":"true",style:"left:-140px;right:auto"}),
+    el("span",{class:"cap2",style:"position:relative",text:"ONDE FOCAR NA BASE ATUAL"}),
+    el("div",{class:"np-grid",style:"position:relative;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px"},[
+      el("div",{style:"padding:20px;border-radius:24px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)"},[el("div",{class:"sm",style:"opacity:.65",text:"Chance alta de resposta"}),el("div",{class:"mid",style:"margin-top:6px",text:npNum(alta)+" leads"}),el("p",{class:"sm",style:"opacity:.72;margin-top:8px",text:nomes(altaN)||"nenhum nicho nesta faixa"})]),
+      el("div",{style:"padding:20px;border-radius:24px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)"},[el("div",{class:"sm",style:"opacity:.65",text:"Chance baixa de resposta"}),el("div",{class:"mid",style:"margin-top:6px",text:npNum(baixa)+" leads"}),el("p",{class:"sm",style:"opacity:.72;margin-top:8px",text:nomes(baixaN)||"nenhum nicho nesta faixa"})]),
+      el("div",{style:"padding:20px;border-radius:24px;background:#F9F9F9;color:#050505"},[el("div",{class:"sm mut",text:"Próxima remessa de leads"}),el("div",{class:"mid",style:"margin-top:6px",text:"Buscar anunciantes"}),el("p",{class:"sm",style:"margin-top:8px",text:"Empresa que já anuncia virou conversa 7 vezes mais que a que veio só do cadastro de CNPJ."})])
+    ])]));
+  var maxT=linhas.length?linhas[0][3]:0.2;
+  var ufs=Object.keys(NP_BASE.uf).map(function(u){ var x=NP_BASE.uf[u]; return [u, x[1]/x[0], x[0]]; }).sort(function(a,b){ return b[1]-a[1]; });
+  main.appendChild(el("section",{class:"np-grid w"},[
+    el("article",{class:"np-card h"},[el("div",{class:"row sb wrap"},[el("h2",{class:"t",text:"Taxa de resposta por nicho"}),el("span",{class:"sm mut",text:"Média geral: "+npPct(NP_BASE.media)})]),
+      el("div",{style:"display:flex;flex-direction:column;gap:8px"},linhas.map(function(n){ return npLinhaBarra(n[0].replace("/"," · "), n[3]/maxT*100, npPct(n[3]), n[3]>=NP_BASE.media?"":"g", n[1]+" contatos, "+n[2]+" respostas"); })),
+      el("p",{class:"sm mut",text:"Só entram nichos com 40 contatos ou mais. Passe o mouse para ver a amostra."})]),
+    el("div",{style:"display:flex;flex-direction:column;gap:20px;min-width:0"},[
+      el("article",{class:"np-card glass h"},[el("h2",{class:"t",text:"De onde vem o lead que conversa"}),
+        el("div",{class:"np-grid",style:"grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"},NP_BASE.fonte.map(function(f,i){ return el("div",{style:"padding:18px;border-radius:22px;"+(i?"background:var(--or);color:#050505":"background:#fff")},[
+          el("div",{class:"sm",style:"opacity:.75",text:f[0]}), el("div",{class:"mid",style:"margin-top:6px",text:npPct(f[3]/f[1],2)}), el("div",{class:"sm",style:"opacity:.75",text:"viram conversa ("+f[3]+" de "+npNum(f[1])+")"}),
+          el("div",{class:"sm",style:"margin-top:10px",text:"Responde: "+npPct(f[2]/f[1])}), el("div",{class:"sm",text:"Contato inválido: "+npPct(f[4]/f[1])})]); }))]),
+      el("article",{class:"np-card h"},[el("h2",{class:"t",text:"Resposta por estado"}),
+        el("div",{class:"np-grid",style:"grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px"},ufs.map(function(u){ var a=Math.max(0.05,Math.min(1,(u[1]*100-3)/10)); return el("div",{title:u[2]+" contatos",style:"padding:12px;border-radius:16px;background:rgba(11,11,12,"+a.toFixed(2)+");color:"+(a>0.5?"#F9F9F9":"#0b0b0c")},[el("div",{class:"sm",style:"opacity:.75",text:u[0]}),el("div",{style:"font-size:19px;font-weight:600",text:npPct(u[1])})]); }))]),
+      el("article",{class:"np-card h"},[el("h2",{class:"t",text:"Resposta por capital da empresa"}),
+        el("div",{style:"display:flex;flex-direction:column;gap:10px"},NP_BASE.cap.map(function(c){ return npLinhaBarra(c[0], c[2]/c[1]/0.16*100, npPct(c[2]/c[1]), "", c[1]+" contatos"); }))])
+    ])
+  ]));
+}
+
+/* ---------- donos: alertas ---------- */
+function npViewAlertas(main){
+  var par7=npParadas("",7), par3=npParadas("",3).filter(function(x){ return x.d<7; }), semFup=[];
+  todosLeads().forEach(function(l){ var r=npReg(l); if(r&&r.s==="contatado"&&r.m!=="recepcao"&&diasDesde(r.d)>=4) semFup.push({l:l,r:r,d:diasDesde(r.d)}); });
+  semFup.sort(function(a,b){ return b.d-a.d; });
+  npHead(main, "O que está parado e precisa de ação", "Alertas");
+  main.appendChild(el("section",{class:"np-grid"},[
+    npKpi("Conversas paradas há 7 dias", String(par7.length), "o cliente respondeu e ninguém retomou", par7.length?"or":""),
+    npKpi("Paradas de 3 a 6 dias", String(par3.length), "ainda dá tempo de retomar", "glass"),
+    npKpi("Primeiro contato sem follow-up", npNum(semFup.length), "passaram de 4 dias sem o segundo toque", semFup.length?"dark":"")
+  ]));
+  main.appendChild(el("section",{class:"np-grid w"},[
+    el("article",{class:"np-card"},[el("h2",{class:"t",text:"Conversas paradas há 7 dias ou mais"}),npListaParadas(par7.slice(0,60),"Nenhuma conversa parada.")]),
+    el("div",{style:"display:flex;flex-direction:column;gap:20px;min-width:0"},[
+      el("article",{class:"np-card glass"},[el("h2",{class:"t",text:"Paradas de 3 a 6 dias"}),npListaParadas(par3.slice(0,40),"Nenhuma nesta faixa.")]),
+      el("article",{class:"np-card"},[el("h2",{class:"t",text:"Sem follow-up"}),
+        semFup.length?el("div",{class:"list"},semFup.slice(0,40).map(function(x){ return el("div",{class:"li"},[
+          el("div",{class:"tx"},[el("button",{class:"nm",onclick:function(){ NP.aberto=x.l.id; render(); },text:x.l.empresa}),el("div",{class:"sm mut",text:nomeVend(x.l.vend)+" · primeira mensagem há "+x.d+" dias"})])]); })):npVazio("Todos os primeiros contatos estão em dia.")])
+    ])
+  ]));
+}
+
+/* ---------- ficha do lead ---------- */
+function npFicha(){
+  var l=npLead(NP.aberto); if(!l) return null;
+  var v=STATE.vend, dono=l.vend, reg=regDe(dono,l.id)||{}, st=reg.s||"novo", tx=npTaxa(l.nicho), am=npAmostra(l.nicho), pc=passoCadencia(reg);
+  var fechar=function(){ NP.aberto=null; NP.tr=null; render(); };
+  var sheet=el("div",{class:"np-sheet",role:"dialog","aria-label":"Ficha de "+l.empresa,onclick:function(e){ e.stopPropagation(); }});
+  sheet.appendChild(el("div",{class:"row sb"},[el("span",{class:"pill "+(tx>=0.12?"o":"k"),title:am[1]+" respostas em "+am[0]+" contatos",text:"Chance "+npFaixa(tx).toLowerCase()+" · "+npPct(tx)}),el("button",{class:"btn gh sm",onclick:fechar,text:"Fechar"})]));
+  sheet.appendChild(el("div",{},[el("h2",{class:"mid",text:l.empresa}),el("p",{class:"mut",style:"margin-top:6px",text:[String(l.nicho||"").replace("/"," · "),l.cidade,"com "+nomeVend(dono)].filter(Boolean).join(" · ")})]));
+  var et=el("div",{class:"row wrap",style:"gap:6px"});
+  var atual=-1; NP_ETAPAS.forEach(function(e,i){ if(e.st.indexOf(st)>=0) atual=i; });
+  NP_ETAPAS.forEach(function(e,i){ et.appendChild(el("span",{class:"pill"+(i===atual?" o":i<atual?" k":""),text:e.nome})); });
+  if(st==="perdido"||st==="bloqueado") et.appendChild(el("span",{class:"pill w",text:STATUS[st].r}));
+  sheet.appendChild(et);
+  /* contato e mensagem do momento */
+  var texto=st==="novo"?msgWhats(l,nomeVend(dono),ehDanilo(dono)):pc?textoDoFup(l,dono):"";
+  var tipoRet=st==="novo"?"novo":(pc&&precisaFollowup(dono,l.id))?"fup":null;
+  var dados=[["WhatsApp",l.wa],["Telefone",l.tel],["E-mail",l.email],["CNPJ",l.cnpj],["Capital",l.cap?"R$ "+npNum(l.cap):""]].filter(function(d){ return d[1]; });
+  sheet.appendChild(el("div",{class:"np-card"},[
+    el("div",{class:"np-grid",style:"grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"},dados.map(function(d){ return el("div",{},[el("div",{class:"sm mut",text:d[0]}),el("div",{style:"font-weight:600;word-break:break-word",text:String(d[1])})]); })),
+    l.gancho?el("p",{class:"sm mut",text:String(l.gancho)}):null,
+    texto?el("div",{class:"msg",text:texto}):null,
+    el("div",{class:"row wrap"},[
+      l.wa?el("a",{class:"btn",href:waLink(l.wa,texto)||"#",target:"_blank",rel:"noopener",onclick:function(){ if(tipoRet&&(!v.gestor||dono===v.id)) npAbriuWhats(l.id,tipoRet); },text:texto?"Abrir WhatsApp com o texto":"Abrir WhatsApp"}):el("span",{class:"pill w",text:"Sem WhatsApp cadastrado"}),
+      texto?el("button",{class:"btn gh",onclick:function(){ npCopiar(texto); },text:"Copiar texto"}):null])
+  ]));
+  /* histórico */
+  var hist=[];
+  if(reg.p) hist.push([dataBR(reg.p),"Primeira mensagem enviada",nomeVend(dono)]);
+  if(reg.d&&st!=="novo") hist.push([dataBR(reg.d),(STATUS[st]?STATUS[st].r:st)+(reg.m&&MOTIVO_POR_ID[reg.m]?" · "+MOTIVO_POR_ID[reg.m].rot:""),"Última marcação"]);
+  (HIST.linhas||[]).filter(function(x){ return x.lead===l.id; }).slice(-8).forEach(function(x){ hist.push([dataBR(String(x.d||"").slice(0,10)),(STATUS[x.s]?STATUS[x.s].r:x.s)+(x.m&&MOTIVO_POR_ID[x.m]?" · "+MOTIVO_POR_ID[x.m].rot:""),nomeVend(x.vend)]); });
+  var venc=vencimento(reg);
+  sheet.appendChild(el("div",{class:"np-card"},[el("h2",{class:"t",text:"Histórico"}),
+    hist.length?el("div",{style:"display:flex;flex-direction:column;gap:8px"},hist.map(function(h){ return el("div",{class:"row",style:"padding:10px 12px;border-radius:16px;background:var(--soft)"},[el("span",{class:"pill k",text:h[0]}),el("div",{style:"min-width:0"},[el("div",{style:"font-weight:600;font-size:14px",text:h[1]}),el("div",{class:"sm mut",text:h[2]})])]); })):npVazio("Ainda sem contato com esta empresa."),
+    venc?el("span",{class:"pill "+(diasDesde(venc)>=0?"o":""),style:"align-self:flex-start",text:"Próximo passo: "+dataBR(venc)}):null]));
+  /* classificação */
+  var grupos=el("div",{style:"display:flex;flex-direction:column;gap:10px"});
+  GRUPOS_MOTIVO.forEach(function(g){
+    var doG=MOTIVOS.filter(function(m){ return m.g===g; }); if(!doG.length) return;
+    var linha=el("div",{class:"row wrap",style:"gap:8px"});
+    doG.forEach(function(m){
+      linha.appendChild(el("button",{class:"opt"+(reg.m===m.id?" on":""),onclick:function(){
+        var stNovo=m.st;
+        if(m.id==="sem_resposta"){ var p2=passoCadencia(reg); if(FUPS.indexOf(reg.s)>=0&&(reg.d===HOJE||!p2)) stNovo=reg.s; else if(p2) stNovo=p2.para; }
+        NP.ret=null; NP.sug=m.id; NP_VIVO=null;
+        salvarReg(l.id,{s:stNovo,m:m.id,d:HOJE},dono,true);
+        toast(m.id==="reuniao"?"Reunião registrada":"Marcado: "+m.rot); render();
+      },text:m.rot.charAt(0)+m.rot.slice(1).toLowerCase()}));
+    });
+    grupos.appendChild(el("div",{},[el("div",{class:"sm mut",style:"margin-bottom:6px",text:g}),linha]));
+  });
+  sheet.appendChild(el("div",{class:"np-card"},[el("h2",{class:"t",text:"O que aconteceu?"}),grupos]));
+  var sug=npSugestao(NP.sug||reg.m);
+  if(sug) sheet.appendChild(el("div",{class:"np-card dark"},[el("span",{class:"cap2",text:"RESPOSTA SUGERIDA"}),el("div",{class:"msg",text:sug}),
+    el("div",{class:"row wrap"},[l.wa?el("a",{class:"btn inv sm",href:waLink(l.wa,sug),target:"_blank",rel:"noopener",text:"Abrir WhatsApp com o texto"}):null,el("button",{class:"btn gh sm",onclick:function(){ npCopiar(sug); },text:"Copiar"})])]));
+  /* reunião: a data vai na anotação, de onde o sistema lê para lembrar */
+  if(st==="reuniao"||st==="proposta"){
+    var dr=npTry(function(){ return dataReuniao(Object.assign({},reg,{s:"reuniao"})); }, null);
+    var di=el("input",{class:"fld",type:"date",id:"np-rd","aria-label":"Dia da reunião",value:dr?dr.iso:""}), hi=el("input",{class:"fld",type:"time",id:"np-rh","aria-label":"Hora da reunião",value:""});
+    sheet.appendChild(el("div",{class:"np-card"},[el("h2",{class:"t",text:"Data da reunião"}),
+      dr?el("span",{class:"pill o",style:"align-self:flex-start",text:"Marcada para "+dataBR(dr.iso)+(dr.hora?" às "+dr.hora:"")}):el("p",{class:"sm mut",text:"Informe o dia e a hora para o sistema lembrar da confirmação na véspera e no dia."}),
+      el("div",{class:"row wrap"},[el("div",{style:"flex:1 1 150px"},[di]),el("div",{style:"flex:1 1 120px"},[hi]),
+        el("button",{class:"btn sm",onclick:function(){ if(!di.value){ toast("Escolha o dia"); return; }
+          var p=di.value.split("-"), h=(hi.value||"").split(":"), marca="Reunião: "+p[2]+"/"+p[1]+"/"+p[0]+(h[0]?" "+h[0]+"h"+(h[1]&&h[1]!=="00"?h[1]:""):"");
+          var resto=String(reg.o||"").replace(/^Reunião: [^\n]*\n?/m,"");
+          di.blur(); hi.blur(); salvarReg(l.id,{s:"reuniao",m:"reuniao",d:HOJE,o:(marca+"\n"+resto).trim()},dono,true); toast("Reunião salva"); render(); },text:"Salvar reunião"})])]));
+  }
+  /* transferir para os donos */
+  var tr=npTransf(reg);
+  if(NP.tr&&NP.tr.lead===l.id){
+    var tp=npTextoPassagem(NP.tr.para);
+    sheet.appendChild(el("div",{class:"np-card or"},[el("h2",{class:"t",text:"Transferido para "+NP.tr.para}),el("p",{class:"sm",text:"Avise o cliente antes de o "+NP.tr.para+" chamar:"}),el("div",{class:"msg",text:tp}),
+      el("div",{class:"row wrap"},[l.wa?el("a",{class:"btn sm",href:waLink(l.wa,tp),target:"_blank",rel:"noopener",text:"Enviar aviso no WhatsApp"}):null,el("button",{class:"btn gh sm",onclick:function(){ npCopiar(tp); },text:"Copiar"})])]));
+  } else if(tr&&st==="proposta"){
+    sheet.appendChild(el("div",{class:"np-card dark"},[el("span",{class:"cap2",text:"TRANSFERIDO"}),el("div",{style:"font-weight:600",text:"Para "+tr.para+" em "+tr.data.replace(".","/")+", por "+tr.por}),el("span",{class:"pill w",style:"align-self:flex-start",text:tr.motivo}),tr.recado?el("p",{class:"mut",text:tr.recado}):null,
+      v.gestor?el("div",{class:"row wrap"},[
+        el("button",{class:"btn inv sm",onclick:function(){ salvarReg(l.id,{s:"fechado",m:"fechou",d:HOJE},dono,true); toast("Contrato fechado"); render(); },text:"Fechou contrato"}),
+        el("button",{class:"btn gh sm",onclick:function(){ salvarReg(l.id,{s:"perdido",m:"sem_interesse",d:HOJE},dono,true); toast("Marcado como sem interesse"); render(); },text:"Não avançou"})]):null]));
+  } else if(["conversa","ret1","ret2","reuniao"].indexOf(st)>=0){
+    var para=NP.trPara||npPrimeiro((npGestores()[0]||{}).nome), mot=NP.trMot||NP_MOTIVOS_TR[0];
+    var rec=el("input",{class:"fld",id:"np-rec",type:"text",placeholder:"Ex.: quer começar em janeiro",value:NP.trRec||"",oninput:function(e){ NP.trRec=e.target.value; }});
+    sheet.appendChild(el("div",{class:"np-card dark"},[el("h2",{class:"t",text:"Transferir para um dos donos"}),
+      el("div",{class:"row wrap",style:"gap:8px"},npGestores().map(function(g){ var n=npPrimeiro(g.nome); return el("button",{class:"opt"+(para===n?" on":""),onclick:function(){ NP.trPara=n; rec.blur(); render(); },text:n}); })),
+      el("span",{class:"sm mut",text:"Por que está transferindo?"}),
+      el("div",{class:"row wrap",style:"gap:8px"},NP_MOTIVOS_TR.map(function(mm){ return el("button",{class:"opt"+(mot===mm?" on":""),onclick:function(){ NP.trMot=mm; rec.blur(); render(); },text:mm}); })),
+      el("label",{for:"np-rec",class:"sm mut",text:"Recado para quem vai assumir"}), rec,
+      el("button",{class:"btn inv",onclick:function(){ var r=rec.value; rec.blur(); NP.trRec=""; npTransferir(l, para, mot, r); },text:"Transferir e avisar"})]));
+  }
+  /* anotação */
+  var ta=el("textarea",{class:"fld",id:"np-obs","aria-label":"Anotações",placeholder:"Anotações sobre a conversa",onchange:function(e){ salvarReg(l.id,{o:e.target.value},dono,true); toast("Anotação salva"); }});
+  ta.value=String(reg.o||"");
+  sheet.appendChild(el("div",{class:"np-card"},[el("h2",{class:"t",text:"Anotações"}),ta]));
+  return el("div",{class:"np-drawer",onclick:fechar},[sheet]);
+}
+
+/* ---------- desenho ---------- */
+function render(){
+  if(typeof NP==="undefined"||!NP) return;
+  if(digitando()){ RENDER_PEND=true; return; }
+  RENDER_PEND=false;
+  CACHE_DIA={}; CACHE_FUP={}; CACHE_LEADS=null; NP_VIVO=null;
+  var root=document.getElementById("root"), y=window.scrollY;
+  var ds=document.querySelector(".np-sheet"), dy=ds?ds.scrollTop:0;
+  root.innerHTML="";
+  if(!STATE.vend){ root.appendChild(npGate()); return; }
+  root.appendChild(npShell());
+  if(NP.aberto){ var f=npFicha(); if(f){ root.appendChild(f); var n=f.querySelector(".np-sheet"); if(n&&dy) n.scrollTop=dy; } else NP.aberto=null; }
+  if(y) window.scrollTo(0,y);
+}
+document.addEventListener("visibilitychange", function(){ if(!document.hidden && NP && NP.ret) render(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && NP && NP.aberto && !digitando()){ NP.aberto=null; NP.tr=null; render(); } });
+setInterval(function(){
+  if(!NP || !NP.libera) return;
+  var falta=Math.ceil((NP.libera-Date.now())/1000), c=document.getElementById("np-count");
+  if(falta<=0){ NP.libera=0; if(STATE.vend && NP.view==="hoje" && !NP.aberto && !digitando()) render(); return; }
+  if(c) c.textContent="Próximo envio liberado em "+falta+"s. O intervalo protege o seu número.";
+}, 1000);
+render();
+if(STATE.vend) sincronizar("tudo");
+</script>
+
+<script>
+(function(){
+  var root=document.getElementById("root");
+  function falha(msg){
+    root.innerHTML="";
+    var d=document.createElement("div"); d.className="np-load";
+    var a=document.createElement("div"); a.style.cssText="font-weight:600;color:#0b0b0c;font-size:18px"; a.textContent="Não foi possível abrir o Novant Prospect";
+    var b=document.createElement("div"); b.textContent=msg;
+    var c=document.createElement("a"); c.href="radar.html"; c.className="btn"; c.textContent="Abrir o sistema anterior";
+    d.appendChild(a); d.appendChild(b); d.appendChild(c); root.appendChild(d);
+  }
+  window.addEventListener("error", function(e){ if(!window.__npPronto) falha(String(e.message||"Erro ao carregar")); });
+  fetch("radar.html").then(function(r){ if(!r.ok) throw new Error("A base de leads não respondeu ("+r.status+")"); return r.text(); })
+  .then(function(html){
+    var doc=new DOMParser().parseFromString(html,"text/html");
+    var partes=[].map.call(doc.querySelectorAll("script"), function(s){ return s.textContent; }).filter(function(t){ return t && t.trim(); });
+    if(partes.length<2) throw new Error("A base de leads veio em formato inesperado");
+    var s=document.createElement("script");
+    s.textContent=partes.join("\n;\n")+"\n;\n"+document.getElementById("np-ui").textContent+"\n;window.__npPronto=true;";
+    document.body.appendChild(s);
+    if(!window.__npPronto) throw new Error("O sistema não terminou de iniciar");
+  }).catch(function(e){ falha(String(e&&e.message||e)); });
+})();
+</script>
+</body>
+</html>
