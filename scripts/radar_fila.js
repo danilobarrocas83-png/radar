@@ -6,12 +6,16 @@
      repartidos por igual entre as filas toda madrugada. Quem zera a fila recebe dos outros.
    - Lead novo só entra quando a base não dá mais a cota do dia para todo mundo, e só de
      empresas com capital declarado até R$ 200 mil.
-   - Terça e quinta são dia de follow-up: não entra lead novo, e os follow-ups vencidos são
-     repartidos por igual entre as filas, para ninguém ficar sem trabalho e nenhum lead ficar
-     sem o follow-up (desde 27/10: quem não respondeu a primeira mensagem recebe UM
-     follow-up, dois dias depois — ver passoCadencia). As retomadas de quem respondeu
-     ficam com quem conversou e não entram no repasse. O lead repassado
-     leva junto o estado em que estava (campo `her`); a mensagem sai no nome de quem envia.
+   - Terça e quinta são dia de follow-up: não entra lead novo.
+   - TODO DIA (pedido do Danilo, 03/12/2026: "sempre deixe igual a quantidade por dia para
+     cada"), os follow-ups vencidos são repartidos por igual entre as filas, para todo mundo
+     ter a mesma quantidade de follow-up no dia, como já tem a mesma cota de lead novo (até
+     02/12 isso só acontecia na terça e na quinta; na segunda, quarta e sexta cada um ficava
+     com os follow-ups de quem ele mesmo tinha abordado). Desde 27/10 quem não respondeu a
+     primeira mensagem recebe UM follow-up, dois dias depois — ver passoCadencia. As
+     retomadas de quem respondeu ficam com quem conversou e não entram no repasse. O lead
+     repassado leva junto o estado em que estava (campo `her`); a mensagem sai no nome de
+     quem envia.
    - Fora desse repasse, lead trabalhado não muda de fila: ele é de quem marcou.
 
    Este arquivo não lê nem grava nada: recebe os dados e devolve o plano. Quem lê e grava
@@ -409,9 +413,10 @@
     res.alvo = alvo;
     filas.forEach(function (v) { res.livresDepois[v] = livres[v].length; res.novosPorFila[v] = res.novosTotal ? falta[v] : 0; });
 
-    /* 5. Dia de follow-up (terça e quinta): os follow-ups vencidos são repartidos por igual.
-       Quem tem mais do que a sua parte cede os mais atrasados; quem tem menos (ou nenhum)
-       recebe. O lead leva o estado em que estava, para quem recebe mandar o follow-up certo. */
+    /* 5. Todo dia (03/12/2026; antes só na terça e na quinta): os follow-ups vencidos são
+       repartidos por igual. Quem tem mais do que a sua parte cede os mais atrasados; quem tem
+       menos (ou nenhum) recebe. O lead leva o estado em que estava, para quem recebe mandar o
+       follow-up certo. Quando a conta não divide certo, a diferença entre as filas é de 1. */
     var fups = {}, soltosF = [];
     filas.forEach(function (v) { fups[v] = []; });
     leads.forEach(function (l) {
@@ -423,7 +428,7 @@
     var T = soltosF.length;
     filas.forEach(function (v) { T += fups[v].length; res.fupAntes[v] = fups[v].length; });
     res.fupTotal = T;
-    if (res.fupDia && T) {
+    if (T) {
       var alvoF = {}, somaF = 0, doadosF = soltosF.slice();
       filas.forEach(function (v) { alvoF[v] = Math.floor(T * cota[v] / C); somaF += alvoF[v]; });
       filas.slice().sort(function (a, b) { return (fups[b].length - alvoF[b]) - (fups[a].length - alvoF[a]) || (a < b ? -1 : 1); })
@@ -602,7 +607,6 @@
         /* lead trabalhado só muda de fila como follow-up repassado, levando o estado junto */
         var repasse = !!(regs && l.her && l.her.s && regs[l.her.v]);
         if (regs && l.vend !== a.vend && !regs[l.vend] && !repasse) erros.push("lead trabalhado mudou de fila sem levar o estado: " + l.id);
-        if (repasse && !plano.fupDia && l.vend !== a.vend) erros.push("follow-up repassado fora do dia de follow-up: " + l.id);
         if (!regs && l.her) erros.push("lead nao trabalhado com estado de repasse: " + l.id);
         if (!regs && !ativo[l.vend] && plano.filas.length) erros.push("lead nao trabalhado ficou fora das filas ativas: " + l.id);
       });
@@ -614,8 +618,11 @@
         if (tem + (porFila[v] || 0) > plano.alvo[v]) erros.push("fila " + v + " passou do alvo");
         somaAntes += plano.fupAntes[v] || 0; somaDepois += plano.fupDepois[v] || 0;
       });
-      if (plano.fupDia && somaDepois !== plano.fupTotal) erros.push("follow-ups vencidos nao fecham: " + plano.fupTotal + " no total, " + somaDepois + " nas filas");
-      if (!plano.fupDia && (novos || []).length === 0 && plano.fupRepassados) erros.push("repasse de follow-up fora do dia");
+      if (somaDepois !== plano.fupTotal) erros.push("follow-ups vencidos nao fecham: " + plano.fupTotal + " no total, " + somaDepois + " nas filas");
+      /* follow-ups iguais todo dia (03/12): no máximo 1 de diferença entre as filas de mesma cota */
+      var fMin = Infinity, fMax = -Infinity;
+      plano.filas.forEach(function (v) { if (plano.cota[v] !== plano.cota[plano.filas[0]]) return; fMin = Math.min(fMin, plano.fupDepois[v] || 0); fMax = Math.max(fMax, plano.fupDepois[v] || 0); });
+      if (plano.fupTotal && fMax - fMin > 1) erros.push("follow-ups do dia desiguais entre as filas: de " + fMin + " a " + fMax);
     }
     return erros.slice(0, 20);
   }

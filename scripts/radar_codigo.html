@@ -566,8 +566,8 @@ function somaDias(iso,n){
    parou de responder recebe duas retomadas, com dois dias entre elas, e
    encerra. Cada vez que ele volta a conversar ("Respondeu, conversando"), as
    duas retomadas recomecam. O mesmo calendario esta em scripts/radar_fila.js
-   (la so o follow-up de quem nao respondeu entra no repasse de terca e
-   quinta: conversa fica com quem conversou). fup2 a fup4 (cadencia de 26/10)
+   (la so o follow-up de quem nao respondeu entra no repasse, que desde 03/12
+   e todo dia: conversa fica com quem conversou). fup2 a fup4 (cadencia de 26/10)
    contam como encerrados. */
 var CADENCIA={
   contatado:{para:"fup1",n:1,de:1,dias:2,quente:false},
@@ -1149,8 +1149,8 @@ function todosLeads(){
   });
   return out;
 }
-/* Follow-up repassado (05/10): em dia de follow-up a rotina passa follow-ups
-   vencidos para quem ficaria sem trabalho. O lead vem com o estado em que
+/* Follow-up repassado (05/10; todo dia desde 03/12): a rotina da madrugada
+   divide os follow-ups vencidos por igual entre as filas. O lead vem com o estado em que
    estava (l.her = quem mandou a ultima mensagem, status e data). Enquanto o
    novo dono nao marcar nada, e esse estado que vale para ele - senao o lead
    apareceria como "nao contatado" e a empresa receberia a abertura de novo. */
@@ -1413,7 +1413,7 @@ function aplicarDono(){
   }); });
   montarHerdados();
 }
-var REGRA_DO_DIA="Quem não respondeu a primeira mensagem recebe um follow-up, dois dias depois. Quem respondeu e parou recebe duas retomadas, com dois dias entre elas. Lead novo só abre quando todos os follow-ups vencidos estiverem feitos. Segunda, quarta e sexta: primeiro os follow-ups, depois os leads novos da sua cota. Terça e quinta: só follow-up. O que não cabe no dia fica guardado e volta sozinho — é esse limite que protege o seu número.";
+var REGRA_DO_DIA="Quem não respondeu a primeira mensagem recebe um follow-up, dois dias depois. Quem respondeu e parou recebe duas retomadas, com dois dias entre elas. Os follow-ups do dia são divididos por igual entre todo o time. Lead novo só abre quando todos os follow-ups vencidos estiverem feitos. Segunda, quarta e sexta: primeiro os follow-ups, depois os leads novos da sua cota. Terça e quinta: só follow-up. O que não cabe no dia fica guardado e volta sozinho — é esse limite que protege o seu número.";
 
 /* ---------- modo sequencia (24/09, pedido do Danilo) ----------
    A primeira mensagem, um lead por vez: o vendedor aperta o botao, o WhatsApp
@@ -2332,7 +2332,7 @@ function linha(l,v){
   var meta=(l.nicho||"")+(l.cidade?" · "+l.cidade:"");
   if(v.gestor && dono!==v.id) meta+=" · "+nomeVend(dono);
   var nTel=rotuloNumero(dono,l.id); if(nTel) meta+=" · "+nTel;
-  /* lead que ja era de quem esta logado e foi repassado (terca/quinta): o cliente
+  /* lead que ja era de quem esta logado e foi repassado: o cliente
      pode responder no numero dele, entao continua achavel aqui */
   if(!v.gestor && l.vend && l.vend!==v.id) meta+=" · AGORA NA FILA DE "+nomeVend(l.vend).toUpperCase();
   var herd=historicoOutro(l,dono), repasse=repassadoDe(dono,l.id);
@@ -2631,12 +2631,12 @@ function corpo(l,dono,st){
 
   var herd=historicoOutro(l,dono), avisoHerd=null, repasse=repassadoDe(dono,l.id);
   if(repasse){
-    /* follow-up repassado em dia de follow-up: nao e conversa pra retomar, e so
+    /* follow-up repassado (divisao por igual do dia): nao e conversa pra retomar, e so
        mandar o follow-up da vez - o texto ja sai no nome de quem envia */
     avisoHerd=el("div",{class:"regra",style:"margin-bottom:14px"},[
       el("b",{text:"Follow-up repassado para você"}),
       el("div",{text:nomeVend(repasse)+" mandou a última mensagem para esta empresa em "+dataBR(reg.d)+
-        " e o follow-up ficou sem fazer. Agora ele é seu: o botão verde já abre o WhatsApp com o follow-up certo, no seu nome. "+
+        ". Os follow-ups do dia são divididos por igual entre o time, e este ficou com você: o botão verde já abre o WhatsApp com o follow-up certo, no seu nome. "+
         "Se a empresa responder, a conversa segue com você."}),
       (herd&&herd.reg.o)?el("div",{style:"margin-top:7px;font-style:italic",text:"Anotação de quem falou antes: "+herd.reg.o}):null
     ]);

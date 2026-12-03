@@ -7,8 +7,9 @@
       mensagem. Quem zerou a fila recebe dos outros. Lead trabalhado não muda de fila.
    3. Só quando a base não dá mais a cota do dia (30 por fila) é que completa com lead novo
       do pool, e só de empresas com capital declarado até R$ 200 mil.
-   4. Terça e quinta (dia de follow-up): não entra lead novo e os follow-ups vencidos são
-      repartidos por igual entre as filas; não grava leads_do_dia.json.
+   4. Todo dia os follow-ups vencidos são repartidos por igual entre as filas (pedido do
+      Danilo, 03/12/2026; antes só na terça e na quinta). Terça e quinta (dia de follow-up):
+      não entra lead novo e não grava leads_do_dia.json.
    5. Aplica o código do radar (scripts/radar_codigo.html) e grava a saída.
    As regras ficam em scripts/radar_fila.js; aqui é só leitura e gravação.
 
@@ -127,10 +128,10 @@ function main() {
     resumo.push(plano.novosTotal ? ("BASE ZERADA: faltam " + plano.novosTotal + " para fechar a cota do dia; entram leads novos")
       : (plano.fupDia && !plano.baseCheia) ? "base zerando, mas hoje e dia de follow-up: lead novo so no proximo dia de lead novo"
       : ("sem lead novo: a base ainda cobre " + (plano.U / plano.C).toFixed(1) + " dia(s) de cota"));
-    resumo.push("follow-ups vencidos na base=" + plano.fupTotal + " | por fila" + (plano.fupDia ? ", antes -> depois: " : ": ") +
-                plano.filas.map((v) => v + "=" + plano.fupAntes[v] + (plano.fupDia ? "->" + plano.fupDepois[v] : "")).join(" "));
+    resumo.push("follow-ups vencidos na base=" + plano.fupTotal + " | por fila, antes -> depois: " +
+                plano.filas.map((v) => v + "=" + plano.fupAntes[v] + "->" + plano.fupDepois[v]).join(" "));
     resumo.push(plano.fupDia ? ("DIA DE FOLLOW-UP (terca e quinta): ninguem recebe lead novo hoje; follow-ups repassados entre filas=" + plano.fupRepassados)
-                             : "dia de lead novo (segunda, quarta e sexta): follow-up fica com quem mandou a mensagem; o repasse e na terca e na quinta");
+                             : ("dia de lead novo (segunda, quarta e sexta): follow-ups do dia iguais para todos; repassados entre filas=" + plano.fupRepassados));
   }
 
   /* lead novo, só com a base zerada */
