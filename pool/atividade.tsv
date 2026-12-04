@@ -1,4 +1,4 @@
-# gerado_utc=2026-12-03T14:10:08Z linhas=215 linhas_banco=5093 leads_no_radar=2842
+# gerado_utc=2026-12-04T05:51:41Z linhas=216 linhas_banco=5094 leads_no_radar=2842
 lead	vend	s	d	m
 10-veiculos-10881	v18	contatado	2026-12-02	contatado
 10-veiculos-repasses-10731	v19	contatado	2026-12-02	contatado
@@ -7,7 +7,8 @@ lead	vend	s	d	m
 775-brasil-11248	v17	perdido	2026-12-02	contato_errado
 a-c-fanini-cascavel-comercio-de-pecas-e-10952	v18	perdido	2026-12-02	contato_errado
 a-i-j-verdegas-9224	v14	contatado	2026-11-30	contatado
-a-inacio-s-calcas-montaria-11380	v19	ret1	2026-12-02	sem_resposta
+a-i-j-verdegas-9224	v17	fup1	2026-12-03	sem_resposta
+a-inacio-s-calcas-montaria-11380	v19	ret2	2026-12-03	sem_resposta
 a-j-t-straus-11226	v20	contatado	2026-12-02	contatado
 a22-11886	v21	contatado	2026-12-02	contatado
 ac-motors-9535	v20	contatado	2026-12-02	contatado
@@ -158,7 +159,7 @@ nacional-9844	v18	contatado	2026-12-02	contatado
 nalriany-confeccoes-8368	v20	contatado	2026-12-02	contatado
 nutrione-8244	v17	contatado	2026-12-02	contatado
 odontocompany-presidente-sarney-8049	v18	contatado	2026-12-02	contatado
-odontomed-8061	v19	conversa	2026-12-02	conversando
+odontomed-8061	v19	conversa	2026-12-03	sumiu
 oliveira-advogados-associados-9619	v21	contatado	2026-12-02	contatado
 oral-sin-implantes-9613	v14	perdido	2026-11-30	contato_errado
 oriente-7914	v20	contatado	2026-12-02	contatado
